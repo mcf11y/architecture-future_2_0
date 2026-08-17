@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2026-08-17T15:00:00.000Z" agent="Codex" version="31.1.8" etag="future20-task2-dfd" compressed="false">
+  <diagram id="future20-domain-dfd" name="DFD L1 — доменные потоки">
+    <mxGraphModel dx="4500" dy="2600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4500" pageHeight="2600" math="0" shadow="0" background="#F8FAFC">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;«Будущее 2.0» — DFD Level 1: доменные потоки данных через год&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="4300" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="DFD semantics · C4 visual palette · domain/security boundaries are annotations · междоменные связи только через versioned API/events/data products" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#486581;" vertex="1" parent="1">
+          <mxGeometry x="40" y="68" width="4300" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="medical-zone" value="&lt;b&gt;Защищённый медицинский контур&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Security / regulatory boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;fillOpacity=70;strokeColor=#C53030;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#9B2C2C;fontSize=16;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="1480" height="660" as="geometry"/>
+        </mxCell>
+        <mxCell id="clinical-domain" value="&lt;b&gt;Clinical Care&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="250" y="210" width="600" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai-domain" value="&lt;b&gt;Medical AI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="210" width="560" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="clinic-admin-domain" value="&lt;b&gt;Clinic Administration&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="850" width="720" height="410" as="geometry"/>
+        </mxCell>
+        <mxCell id="identity-domain" value="&lt;b&gt;Identity, Consent &amp;amp; Access&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Supporting domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="850" width="720" height="410" as="geometry"/>
+        </mxCell>
+        <mxCell id="bank-domain" value="&lt;b&gt;Fintech / Banking&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Banking regulatory + domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;fillOpacity=55;strokeColor=#C2410C;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#9A3412;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1310" width="720" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="corporate-domain" value="&lt;b&gt;Corporate / Head Office&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1310" width="720" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="pharma-domain" value="&lt;b&gt;Pharma&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Isolated partner domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1830" width="720" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="electronics-domain" value="&lt;b&gt;Medical Electronics / IoT&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Isolated partner domain boundary — annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=48;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=15;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1830" width="720" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="analytics-domain" value="&lt;b&gt;Data &amp;amp; Analytics Platform&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Downstream platform domain — no operational business logic]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;fillOpacity=58;strokeColor=#3D6B8A;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#173F5F;fontSize=18;align=left;verticalAlign=top;spacingTop=12;spacingLeft=16;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="250" width="2460" height="2180" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-clinical-flow" value="&lt;b&gt;⛔ D1 Clinical Record ─X→ Analytics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Потока нет; согласие не отменяет запрет медкарт, историй, снимков и исследований в аналитике.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=2;fontColor=#991B1B;fontSize=13;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="2350" y="285" width="760" height="105" as="geometry"/>
+        </mxCell>
+        <object id="e1-clinician" placeholders="1" dfdId="E1" dfdType="ExternalEntity" domain="Clinical Care" classification="Medical" dfdDescription="Пользователь медицинского процесса" label="&lt;b&gt;E1 · Врач / оператор клиники&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="70" y="310" width="170" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p1-clinical" placeholders="1" dfdId="P1.0" dfdType="Process" domain="Clinical Care" classification="Medical" dfdDescription="" label="&lt;b&gt;P1.0 · Clinical Care&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Эпизод лечения, решение врача,&lt;br&gt;EHR/PACS; не producer Analytics&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="300" y="290" width="300" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d1-clinical" placeholders="1" dfdId="D1" dfdType="DataStore" domain="Clinical Care" classification="Medical" dfdDescription="" label="&lt;b&gt;D1 · Clinical Record&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;EHR · medical record · PACS/studies&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="300" y="530" width="300" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p2-ai" placeholders="1" dfdId="P2.0" dfdType="Process" domain="Medical AI" classification="Medical" dfdDescription="" label="&lt;b&gt;P2.0 · Medical AI Analysis&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Inference, model provenance,&lt;br&gt;source-side sanitized Ops exporter&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="950" y="290" width="300" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d2-ai" placeholders="1" dfdId="D2" dfdType="DataStore" domain="Medical AI" classification="Medical" dfdDescription="" label="&lt;b&gt;D2 · Model &amp;amp; Inference Audit&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;models · versions · immutable trace&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="950" y="530" width="300" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p3-clinic-admin" placeholders="1" dfdId="P3.0" dfdType="Process" domain="Clinic Administration" classification="Internal" dfdDescription="" label="&lt;b&gt;P3.0 · Clinic Administration&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Запись, ресурсы, счета, персонал,&lt;br&gt;разрешённый admin data product&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="100" y="930" width="330" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d3-clinic-admin" placeholders="1" dfdId="D3" dfdType="DataStore" domain="Clinic Administration" classification="Internal" dfdDescription="" label="&lt;b&gt;D3 · Clinic Admin Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;schedule · billing · capacity · inventory&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="100" y="1110" width="330" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e7-clinic-customer" placeholders="1" dfdId="E7" dfdType="ExternalEntity" domain="Clinic Administration" classification="Internal" dfdDescription="Инициатор административного процесса клиники" label="&lt;b&gt;E7 · Пациент / оператор клиники&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="470" y="1100" width="190" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p4-identity" placeholders="1" dfdId="P4.0" dfdType="Process" domain="Identity, Consent &amp; Access" classification="Restricted" dfdDescription="" label="&lt;b&gt;P4.0 · Identity, Consent &amp;amp; Access&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Party aliases, purpose/consent,&lt;br&gt;workforce roles и entitlements&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="860" y="930" width="330" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d4-identity" placeholders="1" dfdId="D4" dfdType="DataStore" domain="Identity, Consent &amp; Access" classification="Restricted" dfdDescription="" label="&lt;b&gt;D4 · Identity / Consent Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;aliases · consent · purpose · roles&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="860" y="1110" width="330" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e2-fintech" placeholders="1" dfdId="E2" dfdType="ExternalEntity" domain="Fintech / Banking" classification="Financial" dfdDescription="" label="&lt;b&gt;E2 · Новый финтех-сервис&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity / Channel]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="80" y="1420" width="180" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p5-fintech" placeholders="1" dfdId="P5.0" dfdType="Process" domain="Fintech / Banking" classification="Financial" dfdDescription="" label="&lt;b&gt;P5.0 · Fintech / Banking&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Счета, платежи, кредиты, KYC,&lt;br&gt;сертифицированный finance product&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="300" y="1400" width="330" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d5-fintech" placeholders="1" dfdId="D5" dfdType="DataStore" domain="Fintech / Banking" classification="Financial" dfdDescription="" label="&lt;b&gt;D5 · Financial Operational Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;ledger · accounts · loans · KYC state&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="300" y="1610" width="330" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p6-corporate" placeholders="1" dfdId="P6.0" dfdType="Process" domain="Corporate / Head Office" classification="Internal" dfdDescription="" label="&lt;b&gt;P6.0 · Corporate Services&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;HR, group ledger, бюджеты,&lt;br&gt;закупки и corporate data product&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="860" y="1400" width="330" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d6-corporate" placeholders="1" dfdId="D6" dfdType="DataStore" domain="Corporate / Head Office" classification="Internal" dfdDescription="" label="&lt;b&gt;D6 · Corporate Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;HR · GL · procurement · suppliers&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="860" y="1610" width="330" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e3-pharma" placeholders="1" dfdId="E3" dfdType="ExternalEntity" domain="Pharma" classification="Internal" dfdDescription="" label="&lt;b&gt;E3 · Pharma source systems&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="80" y="1930" width="180" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p7-pharma" placeholders="1" dfdId="P7.0" dfdType="Process" domain="Pharma" classification="Internal" dfdDescription="" label="&lt;b&gt;P7.0 · Pharma Domain&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Каталог, партии, остатки,&lt;br&gt;заказы, поставки и data product&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="300" y="1910" width="300" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d7-pharma" placeholders="1" dfdId="D7" dfdType="DataStore" domain="Pharma" classification="Internal" dfdDescription="" label="&lt;b&gt;D7 · Pharma Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;catalog · batches · stock · orders&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="300" y="2110" width="300" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e4-electronics" placeholders="1" dfdId="E4" dfdType="ExternalEntity" domain="Medical Electronics / IoT" classification="Internal" dfdDescription="" label="&lt;b&gt;E4 · Device gateways / IoT sources&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="840" y="1930" width="180" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p8-electronics" placeholders="1" dfdId="P8.0" dfdType="Process" domain="Medical Electronics / IoT" classification="Internal" dfdDescription="" label="&lt;b&gt;P8.0 · Electronics / IoT&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Реестр, firmware, device health,&lt;br&gt;обслуживание и Ops data product&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="1060" y="1910" width="300" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d8-electronics" placeholders="1" dfdId="D8" dfdType="DataStore" domain="Medical Electronics / IoT" classification="Internal" dfdDescription="" label="&lt;b&gt;D8 · Device Operations Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;registry · health · firmware · warranty&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1060" y="2110" width="300" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e5-legacy" placeholders="1" dfdId="E5" dfdType="ExternalEntity" domain="Legacy transition" classification="Legacy" dfdDescription="Source-side allowlisted views over the legacy estate" label="&lt;b&gt;E5 · Legacy Allowed Views&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;source-side non-clinical allowlist&lt;br&gt;over SQL Server 2008 / Camel; read-only&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#B8B3BF;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;dashed=1;dashPattern=8 4;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1100" y="2350" width="420" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p9-ingest" placeholders="1" dfdId="P9.0" dfdType="Process" domain="Data &amp; Analytics Platform" classification="Internal" dfdDescription="" label="&lt;b&gt;P9.0 · Validate Contract &amp;amp;&lt;br&gt;Ingest Data Product&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process: API / events / CDC / batch]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Schema Registry · versioning · allowlist/DLP&lt;br&gt;reject-before-write · DQ · idempotency&lt;br&gt;&lt;br&gt;&lt;b&gt;Integration plane only:&lt;/b&gt;&lt;br&gt;без бизнес-оркестрации и общей&lt;br&gt;канонической модели&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="1740" y="430" width="420" height="1200" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d9-products" placeholders="1" dfdId="D9" dfdType="DataStore" domain="Data &amp; Analytics Platform" classification="Internal" dfdDescription="" label="&lt;b&gt;D9 · Published Domain Products&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;versioned · validated · certified&lt;br&gt;separate domain namespaces&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="2300" y="600" width="430" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p10-kpi" placeholders="1" dfdId="P10.0" dfdType="Process" domain="Data &amp; Analytics Platform" classification="Internal" dfdDescription="" label="&lt;b&gt;P10.0 · Build Enterprise KPI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process: semantic / ELT]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Только certified products,&lt;br&gt;общие метрики и измерения&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="2850" y="600" width="430" height="210" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d10-serving" placeholders="1" dfdId="D10" dfdType="DataStore" domain="Data &amp; Analytics Platform" classification="Internal" dfdDescription="" label="&lt;b&gt;D10 · KPI / Analytical Serving&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;semantic models · aggregates · query views&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="3380" y="600" width="430" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="p11-report" placeholders="1" dfdId="P11.0" dfdType="Process" domain="Data &amp; Analytics Platform" classification="Internal" dfdDescription="" label="&lt;b&gt;P11.0 · Authorize &amp;amp; Serve Report&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[DFD Process: Portal / BI / Report API]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Purpose check · RLS/CLS · masking&lt;br&gt;self-service report / export&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+            <mxGeometry x="3380" y="330" width="430" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="d11-governance" placeholders="1" dfdId="D11" dfdType="DataStore" domain="Data &amp; Analytics Platform" classification="Restricted" dfdDescription="" label="&lt;b&gt;D11 · Catalog / Policy / Access Audit&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;owner · contract · classification · lineage · DQ · entitlements · immutable audit&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.dataStoreID;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#D9EAF7;strokeColor=#2B6F9F;fontColor=#173F5F;fontSize=12;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="2740" y="1050" width="760" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="e6-business-user" placeholders="1" dfdId="E6" dfdType="ExternalEntity" domain="Business" classification="Internal" dfdDescription="" label="&lt;b&gt;E6 · Бизнес-пользователь / аналитик&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[External Entity]&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.dfd.externalEntity;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;spacing=8;shadow=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="4150" y="345" width="280" height="155" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f01" placeholders="1" dfdType="DataFlow" flowName="Observations and treatment request" scenario="S4" domain="Clinical Care" label="&lt;b&gt;[S4]&lt;/b&gt; Наблюдения / запрос лечения">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="e1-clinician" target="p1-clinical">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f02" placeholders="1" dfdType="DataFlow" flowName="Patient context and care result" scenario="" domain="Clinical Care" label="Контекст пациента / результат">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p1-clinical" target="e1-clinician">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f03" placeholders="1" dfdType="DataFlow" flowName="Clinical record updates" scenario="" domain="Clinical Care" label="Clinical record update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p1-clinical" target="d1-clinical">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f04" placeholders="1" dfdType="DataFlow" flowName="History and studies" scenario="" domain="Clinical Care" label="History / studies">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d1-clinical" target="p1-clinical">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f05" placeholders="1" dfdType="DataFlow" flowName="Minimum inference request with signed purpose token" scenario="S4" domain="Medical" label="&lt;b&gt;[S4]&lt;/b&gt; Minimized inference request + signed purpose token&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[FHIR/DICOMweb, mTLS]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.75;exitY=1;entryX=0.25;entryY=1;" edge="1" parent="1" source="p1-clinical" target="p2-ai">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="525" y="480"/>
+                <mxPoint x="1025" y="480"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f06" placeholders="1" dfdType="DataFlow" flowName="AI result with provenance" scenario="S4" domain="Medical" label="&lt;b&gt;[S4]&lt;/b&gt; AI result + model version + provenance">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.75;exitY=1;entryX=0.25;entryY=1;" edge="1" parent="1" source="p2-ai" target="p1-clinical">
+            <mxGeometry x="0" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1175" y="505"/>
+                <mxPoint x="375" y="505"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f07" placeholders="1" dfdType="DataFlow" flowName="Inference audit update" scenario="" domain="Medical AI" label="Inference trace / audit">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p2-ai" target="d2-ai">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f08" placeholders="1" dfdType="DataFlow" flowName="Approved model and version" scenario="" domain="Medical AI" label="Approved model / version">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d2-ai" target="p2-ai">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f09" placeholders="1" dfdType="DataFlow" flowName="Sanitized AI Operations Data Product" scenario="S4" domain="Medical AI" label="&lt;b&gt;[S4]&lt;/b&gt; AI Ops: count / latency / availability / cost&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[events; no patient ID, input/output, diagnosis]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#0F766E;fontColor=#0F766E;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.09;" edge="1" parent="1" source="p2-ai" target="p9-ingest">
+            <mxGeometry x="-0.15" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1580" y="370"/>
+                <mxPoint x="1580" y="540"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f10" placeholders="1" dfdType="DataFlow" flowName="Clinic administration state update" scenario="" domain="Clinic Administration" label="Admin state update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p3-clinic-admin" target="d3-clinic-admin">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f11" placeholders="1" dfdType="DataFlow" flowName="Current clinic administration state" scenario="" domain="Clinic Administration" label="Schedule / billing / capacity">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d3-clinic-admin" target="p3-clinic-admin">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f12" placeholders="1" dfdType="DataFlow" flowName="Identity and consent update" scenario="" domain="Identity" label="Alias / consent / role update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p4-identity" target="d4-identity">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f13" placeholders="1" dfdType="DataFlow" flowName="Identity consent and entitlement state" scenario="" domain="Identity" label="Identity / purpose / entitlement">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d4-identity" target="p4-identity">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f14" placeholders="1" dfdType="DataFlow" flowName="Party alias and purpose request" scenario="" domain="Identity" label="Party alias + purpose request&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[REST/mTLS]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="p3-clinic-admin" target="p4-identity">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f15" placeholders="1" dfdType="DataFlow" flowName="Reference and consent decision" scenario="" domain="Identity" label="Reference token + consent decision">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p4-identity" target="p3-clinic-admin">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f16" placeholders="1" dfdType="DataFlow" flowName="Invoice and payment request" scenario="S2" domain="Clinic→Fintech" label="&lt;b&gt;[S2]&lt;/b&gt; Invoice ID / amount / payment token&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[versioned API/event]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.35;entryX=1;entryY=0.35;" edge="1" parent="1" source="p3-clinic-admin" target="p5-fintech">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="770" y="980"/>
+                <mxPoint x="770" y="1455"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f17" placeholders="1" dfdType="DataFlow" flowName="Payment and credit status" scenario="S2" domain="Fintech→Clinic" label="&lt;b&gt;[S2]&lt;/b&gt; Authorized / declined / settled">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p5-fintech" target="p3-clinic-admin">
+            <mxGeometry x="0" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="740" y="1515"/>
+                <mxPoint x="740" y="1040"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f18" placeholders="1" dfdType="DataFlow" flowName="Clinic Administration Data Product" scenario="S1,S2" domain="Clinic Administration" label="&lt;b&gt;[S1/S2]&lt;/b&gt; Clinic Admin Data Product vN&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[schedule/capacity/billing/inventory; no clinical fields]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#0F766E;fontColor=#0F766E;exitX=0.9;exitY=0;entryX=0;entryY=0.23;" edge="1" parent="1" source="p3-clinic-admin" target="p9-ingest">
+            <mxGeometry x="0.25" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="397" y="820"/>
+                <mxPoint x="1560" y="820"/>
+                <mxPoint x="1560" y="705"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f19" placeholders="1" dfdType="DataFlow" flowName="Financial command or event" scenario="S2" domain="Fintech" label="&lt;b&gt;[S2]&lt;/b&gt; Financial command / event vN">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="e2-fintech" target="p5-fintech">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f20" placeholders="1" dfdType="DataFlow" flowName="Financial status or result" scenario="" domain="Fintech" label="Status / result">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p5-fintech" target="e2-fintech">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f21" placeholders="1" dfdType="DataFlow" flowName="Financial state update" scenario="" domain="Fintech" label="Ledger / account / loan update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p5-fintech" target="d5-fintech">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f22" placeholders="1" dfdType="DataFlow" flowName="Financial state and history" scenario="" domain="Fintech" label="Financial state / history">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d5-fintech" target="p5-fintech">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f23" placeholders="1" dfdType="DataFlow" flowName="Certified Finance Data Product" scenario="S2,S4" domain="Fintech" label="&lt;b&gt;[S2/S4]&lt;/b&gt; Finance Data Product vN&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[masked; bank-approved contract]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.5;entryX=0;entryY=0.42;" edge="1" parent="1" source="p5-fintech" target="p9-ingest">
+            <mxGeometry x="0.2" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="780" y="1480"/>
+                <mxPoint x="780" y="1800"/>
+                <mxPoint x="1560" y="1800"/>
+                <mxPoint x="1560" y="935"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f24" placeholders="1" dfdType="DataFlow" flowName="Corporate state update" scenario="" domain="Corporate" label="HR / GL / procurement update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p6-corporate" target="d6-corporate">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f25" placeholders="1" dfdType="DataFlow" flowName="Corporate master and transaction state" scenario="" domain="Corporate" label="HR / GL / supplier state">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d6-corporate" target="p6-corporate">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f26" placeholders="1" dfdType="DataFlow" flowName="Corporate Data Product" scenario="S2" domain="Corporate" label="Corporate HR / GL / procurement product">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#0F766E;fontColor=#0F766E;exitX=1;exitY=0.5;entryX=0;entryY=0.55;" edge="1" parent="1" source="p6-corporate" target="p9-ingest">
+            <mxGeometry x="0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1600" y="1480"/>
+                <mxPoint x="1600" y="1090"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f27" placeholders="1" dfdType="DataFlow" flowName="Pharma contract and payload" scenario="S3" domain="Pharma" label="&lt;b&gt;[S3]&lt;/b&gt; Contract + catalog/stock/order payload&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[API/events/batch]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="e3-pharma" target="p7-pharma">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f28" placeholders="1" dfdType="DataFlow" flowName="Validation or processing status" scenario="" domain="Pharma" label="Validation / processing status">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p7-pharma" target="e3-pharma">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f29" placeholders="1" dfdType="DataFlow" flowName="Pharma state update" scenario="" domain="Pharma" label="Catalog / stock / order update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p7-pharma" target="d7-pharma">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f30" placeholders="1" dfdType="DataFlow" flowName="Pharma current state" scenario="" domain="Pharma" label="Catalog / batch / availability">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d7-pharma" target="p7-pharma">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f31" placeholders="1" dfdType="DataFlow" flowName="Medication catalog availability and order status" scenario="S3" domain="Pharma→Clinic Admin" label="&lt;b&gt;[S3]&lt;/b&gt; Catalog / availability / order status">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#15803D;fontColor=#15803D;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="p7-pharma" target="p3-clinic-admin">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="680" y="1990"/>
+                <mxPoint x="680" y="1005"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f32" placeholders="1" dfdType="DataFlow" flowName="Pharma Commercial Data Product" scenario="S3" domain="Pharma" label="&lt;b&gt;[S3]&lt;/b&gt; Pharma commercial / fulfilment product">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.75;entryX=0;entryY=0.69;" edge="1" parent="1" source="p7-pharma" target="p9-ingest">
+            <mxGeometry x="0.15" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="740" y="2030"/>
+                <mxPoint x="740" y="2290"/>
+                <mxPoint x="1530" y="2290"/>
+                <mxPoint x="1530" y="1260"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f33" placeholders="1" dfdType="DataFlow" flowName="Device operational contract and non-patient telemetry" scenario="S3" domain="Electronics" label="&lt;b&gt;[S3]&lt;/b&gt; Contract + device-health / firmware telemetry&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[API/events/stream; no patient or encounter ref]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="e4-electronics" target="p8-electronics">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f34" placeholders="1" dfdType="DataFlow" flowName="Validation or device command status" scenario="" domain="Electronics" label="Validation / command status">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=0;exitY=0.72;entryX=1;entryY=0.72;" edge="1" parent="1" source="p8-electronics" target="e4-electronics">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f35" placeholders="1" dfdType="DataFlow" flowName="Device operations state update" scenario="" domain="Electronics" label="Registry / health / firmware update">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="p8-electronics" target="d8-electronics">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f36" placeholders="1" dfdType="DataFlow" flowName="Device registry and status" scenario="" domain="Electronics" label="Device registry / current health">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="d8-electronics" target="p8-electronics">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f37" placeholders="1" dfdType="DataFlow" flowName="Patient linked measurements and studies" scenario="S3,S4" domain="Device Gateway→Clinical Care" label="&lt;b&gt;[S3/S4]&lt;/b&gt; Patient-linked measurement / study&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[protected channel; persisted only in D1, never D8/Analytics]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=3;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=12;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0;exitY=0.85;entryX=0;entryY=0.5;" edge="1" parent="1" source="e4-electronics" target="p1-clinical">
+            <mxGeometry x="0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="790" y="2053"/>
+                <mxPoint x="790" y="760"/>
+                <mxPoint x="290" y="760"/>
+                <mxPoint x="290" y="370"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f38" placeholders="1" dfdType="DataFlow" flowName="Device Operations Data Product" scenario="S3,S4" domain="Electronics" label="&lt;b&gt;[S3/S4]&lt;/b&gt; Device Ops product&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[health/maintenance; no patient or encounter ref]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.75;entryX=0;entryY=0.82;" edge="1" parent="1" source="p8-electronics" target="p9-ingest">
+            <mxGeometry x="0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1650" y="2030"/>
+                <mxPoint x="1650" y="1415"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f39" placeholders="1" dfdType="DataFlow" flowName="Identity claims and purpose decision" scenario="S4" domain="Identity→Analytics" label="&lt;b&gt;[S4]&lt;/b&gt; Workforce identity / claims / purpose decision&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[OIDC/Policy API; no business payload]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="p4-identity" target="p11-report">
+            <mxGeometry x="0.25" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1720" y="1005"/>
+                <mxPoint x="1720" y="200"/>
+                <mxPoint x="3595" y="200"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f40" placeholders="1" dfdType="DataFlow" flowName="Source-side allowlisted non-clinical extract with reconciliation" scenario="S5" domain="Legacy" label="&lt;b&gt;[Transition/S5]&lt;/b&gt; Non-clinical allowlisted extract + reconciliation&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[source-side views; batch; one-way; no new logic]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7B8794;fontColor=#7B8794;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.96;" edge="1" parent="1" source="e5-legacy" target="p9-ingest">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1680" y="2430"/>
+                <mxPoint x="1680" y="1580"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f41" placeholders="1" dfdType="DataFlow" flowName="Accepted versioned domain product" scenario="S2,S3,S5" domain="Analytics" label="&lt;b&gt;[S2/S3/S5]&lt;/b&gt; Accepted versioned product">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#0F766E;fontColor=#0F766E;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="p9-ingest" target="d9-products">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f42" placeholders="1" dfdType="DataFlow" flowName="Schema owner classification and lineage" scenario="S4" domain="Analytics Governance" label="Schema / owner / classification / lineage">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=1;exitY=0.62;entryX=0;entryY=0.35;" edge="1" parent="1" source="p9-ingest" target="d11-governance">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f43" placeholders="1" dfdType="DataFlow" flowName="Contract policy and data quality rules" scenario="S4" domain="Analytics Governance" label="Contract / policy / DQ rules">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=0;exitY=0.72;entryX=1;entryY=0.68;" edge="1" parent="1" source="d11-governance" target="p9-ingest">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f44" placeholders="1" dfdType="DataFlow" flowName="Certified domain products" scenario="S1" domain="Analytics" label="&lt;b&gt;[S1]&lt;/b&gt; Certified domain products">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7C3AED;fontColor=#7C3AED;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="d9-products" target="p10-kpi">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f45" placeholders="1" dfdType="DataFlow" flowName="Enterprise KPI semantic models and aggregates" scenario="S1" domain="Analytics" label="&lt;b&gt;[S1]&lt;/b&gt; Enterprise KPI / semantic model / aggregate">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7C3AED;fontColor=#7C3AED;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p10-kpi" target="d10-serving">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f46" placeholders="1" dfdType="DataFlow" flowName="Authorized result data" scenario="S1,S4" domain="Analytics" label="&lt;b&gt;[S1/S4]&lt;/b&gt; Authorized result data">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7C3AED;fontColor=#7C3AED;exitX=0.35;exitY=0;entryX=0.35;entryY=1;" edge="1" parent="1" source="d10-serving" target="p11-report">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f47" placeholders="1" dfdType="DataFlow" flowName="Catalog and policy decision" scenario="S1,S4" domain="Analytics Governance" label="&lt;b&gt;[S1/S4]&lt;/b&gt; Catalog + policy decision">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=0.76;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="d11-governance" target="p11-report">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="3320" y="1010"/>
+                <mxPoint x="3320" y="425"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f48" placeholders="1" dfdType="DataFlow" flowName="Immutable access and export audit" scenario="S4" domain="Analytics Governance" label="&lt;b&gt;[S4]&lt;/b&gt; Immutable access / export audit">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=1;exitY=0.65;entryX=1;entryY=0.5;" edge="1" parent="1" source="p11-report" target="d11-governance">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="3920" y="450"/>
+                <mxPoint x="3920" y="1160"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f49" placeholders="1" dfdType="DataFlow" flowName="Report query and access purpose" scenario="S1,S4" domain="Self-service" label="&lt;b&gt;[S1/S4]&lt;/b&gt; Report query + purpose&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[HTTPS/OIDC]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7C3AED;fontColor=#7C3AED;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" edge="1" parent="1" source="e6-business-user" target="p11-report">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f50" placeholders="1" dfdType="DataFlow" flowName="Report export or denial reason" scenario="S1,S4" domain="Self-service" label="Report / export / denial reason">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#7C3AED;fontColor=#7C3AED;exitX=1;exitY=0.72;entryX=0;entryY=0.72;" edge="1" parent="1" source="p11-report" target="e6-business-user">
+            <mxGeometry x="0" y="12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="f51" placeholders="1" dfdType="DataFlow" flowName="Appointment or administration request" scenario="" domain="Clinic Administration" label="Appointment / admin request">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=0;exitY=0.35;entryX=1;entryY=0.82;" edge="1" parent="1" source="e7-clinic-customer" target="p3-clinic-admin">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="470" y="1142"/>
+                <mxPoint x="470" y="1053"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f52" placeholders="1" dfdType="DataFlow" flowName="Booking billing or administration status" scenario="" domain="Clinic Administration" label="Booking / billing status">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;exitX=1;exitY=0.92;entryX=0;entryY=0.7;" edge="1" parent="1" source="p3-clinic-admin" target="e7-clinic-customer">
+            <mxGeometry x="0" y="12" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="455" y="1068"/>
+                <mxPoint x="455" y="1184"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f53" placeholders="1" dfdType="DataFlow" flowName="Encounter opened with patient alias appointment and clinician" scenario="S4" domain="Clinic Administration→Clinical Care" label="&lt;b&gt;[S4]&lt;/b&gt; Encounter opened: alias / appointment / clinician&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[versioned API/event; no diagnosis or clinical text]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0.55;exitY=0;entryX=0;entryY=0.88;" edge="1" parent="1" source="p3-clinic-admin" target="p1-clinical">
+            <mxGeometry x="-0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="282" y="840"/>
+                <mxPoint x="280" y="840"/>
+                <mxPoint x="280" y="431"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f54" placeholders="1" dfdType="DataFlow" flowName="Encounter status and billable completion without clinical content" scenario="S4" domain="Clinical Care→Clinic Administration" label="&lt;b&gt;[S4]&lt;/b&gt; Encounter status / billable completion&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[no diagnosis, study or clinical free text]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#B91C1C;fontColor=#B91C1C;exitX=0;exitY=0.82;entryX=0.48;entryY=0;" edge="1" parent="1" source="p1-clinical" target="p3-clinic-admin">
+            <mxGeometry x="0.1" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="255" y="421"/>
+                <mxPoint x="255" y="815"/>
+                <mxPoint x="258" y="815"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f55" placeholders="1" dfdType="DataFlow" flowName="AI purpose and consent check request without clinical payload" scenario="S4" domain="Clinical Care→Identity" label="&lt;b&gt;[S4]&lt;/b&gt; AI purpose / consent check&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[subject alias + purpose; no clinical payload]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=0.4;exitY=0;entryX=0.2;entryY=0;" edge="1" parent="1" source="p1-clinical" target="p4-identity">
+            <mxGeometry x="0.2" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="420" y="130"/>
+                <mxPoint x="1590" y="130"/>
+                <mxPoint x="1590" y="880"/>
+                <mxPoint x="926" y="880"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f56" placeholders="1" dfdType="DataFlow" flowName="Signed purpose and consent decision token" scenario="S4" domain="Identity→Clinical Care" label="&lt;b&gt;[S4]&lt;/b&gt; Signed purpose / consent decision token&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;[consent never authorizes Clinical Care → Analytics]&lt;/font&gt;">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#64748B;fontColor=#64748B;dashed=1;dashPattern=6 4;exitX=0.9;exitY=0;entryX=0.6;entryY=0;" edge="1" parent="1" source="p4-identity" target="p1-clinical">
+            <mxGeometry x="-0.2" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1157" y="900"/>
+                <mxPoint x="1625" y="900"/>
+                <mxPoint x="1625" y="110"/>
+                <mxPoint x="480" y="110"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f57" placeholders="1" dfdType="DataFlow" flowName="Procurement and medication order request" scenario="S3" domain="Clinic Administration→Pharma" label="&lt;b&gt;[S3]&lt;/b&gt; Procurement / medication order request">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#15803D;fontColor=#15803D;exitX=1;exitY=0.88;entryX=1;entryY=0.25;" edge="1" parent="1" source="p3-clinic-admin" target="p7-pharma">
+            <mxGeometry x="0" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="710" y="1062"/>
+                <mxPoint x="710" y="1950"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f58" placeholders="1" dfdType="DataFlow" flowName="Device maintenance or work order" scenario="S3" domain="Corporate→Electronics" label="&lt;b&gt;[S3]&lt;/b&gt; Maintenance / work order">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#15803D;fontColor=#15803D;exitX=1;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="p6-corporate" target="p8-electronics">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1400" y="1440"/>
+                <mxPoint x="1400" y="1950"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f59" placeholders="1" dfdType="DataFlow" flowName="Device health and maintenance status" scenario="S3" domain="Electronics→Corporate" label="Device health / maintenance status">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#15803D;fontColor=#15803D;exitX=1;exitY=0.8;entryX=1;entryY=0.75;" edge="1" parent="1" source="p8-electronics" target="p6-corporate">
+            <mxGeometry x="0" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1440" y="2038"/>
+                <mxPoint x="1440" y="1520"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="f60" placeholders="1" dfdType="DataFlow" flowName="Settlement and general ledger event" scenario="S2" domain="Fintech→Corporate" label="&lt;b&gt;[S2]&lt;/b&gt; Settlement / GL event">
+          <mxCell style="endArrow=classic;endFill=1;html=1;fontSize=10;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;jumpStyle=arc;jumpSize=14;labelBackgroundColor=#FFFFFF;endSize=10;strokeColor=#C2410C;fontColor=#C2410C;exitX=1;exitY=0.22;entryX=0;entryY=0.22;" edge="1" parent="1" source="p5-fintech" target="p6-corporate">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="scenario-s1" value="&lt;b&gt;S1 · Быстрые отчёты и self-service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Certified products → enterprise KPI → policy-enforced portal; без прямого чтения operational DB.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#4C1D95;fontSize=15;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="2200" y="1510" width="850" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario-s2" value="&lt;b&gt;S2 · Независимые домены и новый финтех&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Clinic Admin ↔ Fintech по versioned API/events; собственные stores и правила, без DWH/Camel.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0F766E;strokeWidth=2;fontColor=#115E59;fontSize=15;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="3100" y="1510" width="850" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario-s3" value="&lt;b&gt;S3 · Подключение Pharma / Electronics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Отдельный домен на бизнес/компанию, внешний contract adapter и собственный product; партнёр не пишет прямо в Analytics.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=2;fontColor=#9A3412;fontSize=15;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="2200" y="1770" width="850" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario-s4" value="&lt;b&gt;S4 · ИИ-анализ и регулируемые контуры&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Signed purpose/consent → минимальный FHIR/DICOMweb request → AI result + provenance обратно врачу; Clinical payload не уходит в Analytics. Finance изолирован banking boundary.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#B91C1C;strokeWidth=2;fontColor=#991B1B;fontSize=15;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="3100" y="1770" width="850" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario-s5" value="&lt;b&gt;S5 · Надёжные потоки&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Versioned schemas, outbox/idempotent consumers, replay/reconciliation и однонаправленная миграция legacy. Цвета: фиолетовый — reporting, бирюзовый — domain products, оранжевый — partner/finance, красный — medical, серый пунктир — policy/transition.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;fontColor=#166534;fontSize=15;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="2200" y="2030" width="1750" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="notation" value="&lt;b&gt;DFD-нотация:&lt;/b&gt; P — process; D — data store; E — external entity. C4 используется как визуальная палитра, но metadata остаются DFD-native. Domain/security boundaries — аннотации. Ни один домен не читает store другого домена напрямую." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BCCCDC;strokeWidth=1;fontColor=#486581;fontSize=12;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1740" y="2260" width="2210" height="90" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
