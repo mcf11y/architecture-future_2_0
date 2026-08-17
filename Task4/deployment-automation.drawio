@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2026-08-17T21:35:00.000Z" agent="Codex" version="31.1.8" etag="future20-task4-zonal-targets" compressed="false" pages="1">
+  <diagram id="deployment-automation" name="Deployment automation">
+    <mxGraphModel dx="4400" dy="2600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4400" pageHeight="2600" math="0" shadow="0" background="#F8FAFC">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;Автоматизация IaaS-развёртывания «Будущее 2.0»&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="4200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="C4 Component + Deployment view · Yandex Cloud · Terraform управляет инфраструктурой, application release и account bootstrap отделены" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#486581;" vertex="1" parent="1">
+          <mxGeometry x="45" y="82" width="4200" height="35" as="geometry"/>
+        </mxCell>
+
+        <object id="control-boundary" placeholders="1" c4Name="Provisioning control plane" c4Type="SystemScopeBoundary" c4Application="Software System" technology="Git + Terraform CLI + Yandex provider" description="Путь review, approval, state и вызовов Cloud API." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform" manualReason="CI runner, identity и backend существуют до root stack." label="&lt;b&gt;Provisioning control plane&lt;/b&gt; &lt;font color=&quot;#526D82&quot;&gt;[C4 scope boundary]&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;fillOpacity=45;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;align=left;verticalAlign=top;spacingTop=12;spacingLeft=18;fontSize=18;fontColor=#334E68;pointerEvents=0;connectable=0;" vertex="1" parent="1">
+            <mxGeometry x="60" y="140" width="4280" height="560" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="person-engineer" placeholders="1" c4Name="Platform Engineer" c4Type="Person" technology="Git + Terraform CLI" description="Изменяет код, проверяет plan и инициирует approval." management="manual-operation" scope="control-plane" owner="Cloud Platform" manualReason="Human review and approval cannot be provisioned by this root stack." label="&lt;b&gt;Platform Engineer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;review · plan · approval&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+            <mxGeometry x="110" y="270" width="240" height="230" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="component-git" placeholders="1" c4Name="Git repository" c4Type="Component" technology="Git" description="main.tf, variables.tf, outputs.tf и несекретный terraform.tfvars." management="manual-operation" scope="control-plane" owner="Cloud Platform" manualReason="Repository exists outside the deployed root stack." label="&lt;b&gt;Git repository&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;main.tf · variables.tf&lt;br&gt;outputs.tf · terraform.tfvars&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="430" y="225" width="490" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="component-approval" placeholders="1" c4Name="Apply approval" c4Type="Component" technology="Saved plan + human approval" description="Применяется только сохранённый и просмотренный plan." management="manual-operation" scope="control-plane" owner="Platform Engineer" manualReason="Required change-control gate." label="&lt;b&gt;[MANUAL] Apply approval&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;saved plan · target folder · cost review&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#9A3412;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="430" y="440" width="490" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="runner-boundary" placeholders="1" c4Name="Terraform Runner" c4Type="DeploymentNode" technology="Local CLI or CI job" description="Исполняет init, validate, plan и apply." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform" manualReason="Runner and its identity must pre-exist." label="&lt;b&gt;Terraform Runner&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[MANUAL BOOTSTRAP: runner identity]&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0D5091;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#0D5091;fontSize=17;align=left;verticalAlign=top;spacingTop=12;spacingLeft=15;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="205" width="750" height="370" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="component-terraform" placeholders="1" c4Name="Terraform CLI" c4Type="Component" technology="Terraform 1.15.8" description="Строит resource graph и выполняет lifecycle." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform" manualReason="CLI is installed on runner, not provisioned by the stack." label="&lt;b&gt;Terraform CLI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;1.15.8 · init/plan/apply&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="runner-boundary">
+            <mxGeometry x="50" y="95" width="310" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="component-provider" placeholders="1" c4Name="Yandex provider" c4Type="Component" technology="yandex-cloud/yandex 0.215.0" description="Преобразует resource graph в Cloud API calls." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform" manualReason="Provider binary is installed during terraform init." label="&lt;b&gt;Yandex provider&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;0.215.0 · resource CRUD&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="runner-boundary">
+            <mxGeometry x="405" y="95" width="290" height="160" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="store-state" placeholders="1" c4Name="Terraform state and lock" c4Type="InfrastructureNode" technology="Local state for lab; encrypted remote backend for production" description="Backend bootstrap находится вне state, который он хранит." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform" manualReason="A root stack cannot bootstrap its own active backend." label="&lt;b&gt;[MANUAL] State + locking&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;lab: local · prod: encrypted remote&lt;/font&gt;">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#D9EAF7;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#334E68;fontSize=14;align=center;verticalAlign=middle;spacingTop=12;" vertex="1" parent="1">
+            <mxGeometry x="1830" y="225" width="470" height="155" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="store-credentials" placeholders="1" c4Name="Short-lived credentials" c4Type="InfrastructureNode" technology="YC_TOKEN + service-account impersonation" description="Секреты передаются через environment, не через tfvars/state." management="manual-bootstrap" scope="control-plane" owner="Security + Cloud Platform" manualReason="Identity and credentials must exist before provider initialization." label="&lt;b&gt;[MANUAL] Identity / credentials&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;short-lived env · no secrets in Git&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F1F5;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#4A4453;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="1830" y="430" width="470" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="external-cloud-api" placeholders="1" c4Name="Yandex Cloud API" c4Type="Software System" technology="HTTPS API" description="External provider control plane." management="external" scope="control-plane" owner="Yandex Cloud" manualReason="External cloud service." label="&lt;b&gt;Yandex Cloud API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[External Software System]&lt;br&gt;HTTPS resource CRUD&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="2460" y="275" width="480" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="manual-prerequisites" placeholders="1" c4Name="Manual prerequisites and post-deploy" c4Type="Component" technology="Cloud governance + application delivery" description="Предварительные и последующие операции вне Terraform root stack." management="manual-bootstrap" scope="control-plane" owner="Cloud Platform + Security + App Team" manualReason="Require organizational approval, domain ownership or runtime release pipeline." label="&lt;b&gt;[MANUAL / OUT OF SCOPE]&lt;/b&gt;&lt;br&gt;&lt;br&gt;• cloud, folder, billing, quotas&lt;br&gt;• deployer service account&lt;br&gt;• remote backend bootstrap&lt;br&gt;• replace documentation ingress CIDR&lt;br&gt;• DNS, TLS/WAF, IdP and alert channel&lt;br&gt;• production app release and data controls">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F1F5;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#4A4453;fontSize=14;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+            <mxGeometry x="3070" y="205" width="1150" height="370" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="account-boundary" placeholders="1" c4Name="Yandex Cloud account and folder" c4Type="DeploymentNode" technology="Yandex Cloud folder" description="Folder and billing are bootstrapped manually; child resources are Terraform-managed." management="manual-bootstrap" scope="deployment" owner="Cloud Platform" manualReason="Account, billing and target folder pre-exist this root stack." label="&lt;b&gt;Yandex Cloud account / target folder&lt;/b&gt; &lt;font color=&quot;#736782&quot;&gt;[MANUAL BOOTSTRAP]&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;fillOpacity=55;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#334E68;fontSize=18;align=left;verticalAlign=top;spacingTop=12;spacingLeft=18;" vertex="1" parent="1">
+            <mxGeometry x="500" y="820" width="3600" height="1260" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="region-boundary" placeholders="1" c4Name="ru-central1" c4Type="DeploymentNode" technology="Yandex Cloud region" description="Regional placement abstraction; it is not created as a Terraform resource." management="external" scope="deployment" owner="Yandex Cloud" manualReason="Region is a provider location, not a managed resource." abstraction="true" label="&lt;b&gt;Region ru-central1&lt;/b&gt; &lt;font color=&quot;#526D82&quot;&gt;[Deployment Node abstraction]&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fillOpacity=60;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#334E68;fontSize=17;align=left;verticalAlign=top;spacingTop=12;spacingLeft=18;" vertex="1" parent="account-boundary">
+            <mxGeometry x="70" y="100" width="3460" height="1080" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="infra-nlb" placeholders="1" c4Name="External Network Load Balancer" c4Type="InfrastructureNode" technology="Yandex Network Load Balancer" description="External TCP listener attaches one target group per availability-zone subnet; lab listener is port 80." management="terraform" scope="deployment" terraformAddress="yandex_lb_network_load_balancer.portal" terraformResourceType="yandex_lb_network_load_balancer" dependsOnRefs="infra-target-a,infra-target-b" securityZone="edge" availabilityZone="regional" dataClass="non-clinical" label="&lt;b&gt;[Terraform] External NLB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;TCP/80 · two zonal target groups&lt;br&gt;/healthz · TLS before launch&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="region-boundary">
+            <mxGeometry x="80" y="120" width="440" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="infra-target-a" placeholders="1" c4Name="Portal target group A" c4Type="InfrastructureNode" technology="Yandex NLB Target Group" description="Регистрирует private IP VM-A только из subnet ru-central1-a." management="terraform" scope="deployment" terraformAddress="yandex_lb_target_group.portal[&quot;ru-central1-a&quot;]" terraformResourceType="yandex_lb_target_group" dependsOnRefs="vm-a,subnet-a" securityZone="edge-to-app" availabilityZone="ru-central1-a" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Target Group A&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ru-central1-a · VM-A private IP&lt;br&gt;health: HTTP /healthz&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="region-boundary">
+            <mxGeometry x="600" y="90" width="450" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="infra-target-b" placeholders="1" c4Name="Portal target group B" c4Type="InfrastructureNode" technology="Yandex NLB Target Group" description="Регистрирует private IP VM-B только из subnet ru-central1-b." management="terraform" scope="deployment" terraformAddress="yandex_lb_target_group.portal[&quot;ru-central1-b&quot;]" terraformResourceType="yandex_lb_target_group" dependsOnRefs="vm-b,subnet-b" securityZone="edge-to-app" availabilityZone="ru-central1-b" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Target Group B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ru-central1-b · VM-B private IP&lt;br&gt;health: HTTP /healthz&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="region-boundary">
+            <mxGeometry x="600" y="215" width="450" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="image-data" placeholders="1" c4Name="Ubuntu image lookup" c4Type="Component" technology="Compute Image data source" description="Resolve latest ubuntu-2204-lts image at plan time." management="terraform" scope="deployment" terraformAddress="data.yandex_compute_image.ubuntu" terraformResourceType="data.yandex_compute_image" dependsOnRefs="" securityZone="provider-catalog" availabilityZone="regional" dataClass="public-image" label="&lt;b&gt;[Terraform read] Ubuntu image&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;family: ubuntu-2204-lts&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAF7;strokeColor=#0D5091;strokeWidth=2;fontColor=#334E68;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="region-boundary">
+            <mxGeometry x="1130" y="120" width="430" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="manual-postdeploy" placeholders="1" c4Name="Runtime controls" c4Type="Component" technology="DNS + TLS/WAF + IdP + release + monitoring" description="Требуются до пользовательского запуска, но не реализованы этим IaaS root stack." management="manual-operation" scope="runtime" owner="App Team + Security + SRE" manualReason="Depend on domain, certificate, identity and SLO decisions." label="&lt;b&gt;[MANUAL / NEXT MODULE]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;DNS · TLS/WAF · IdP/policy&lt;br&gt;application release · alerts · backup/restore&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F1F5;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#4A4453;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="region-boundary">
+            <mxGeometry x="1740" y="120" width="1500" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="node-vpc" placeholders="1" c4Name="Portal VPC" c4Type="DeploymentNode" technology="Yandex VPC Network" description="Изолированная сеть неклинического portal slice." management="terraform" scope="deployment" terraformAddress="yandex_vpc_network.portal" terraformResourceType="yandex_vpc_network" dependsOnRefs="" securityZone="analytics-portal" availabilityZone="regional" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Portal VPC&lt;/b&gt; &lt;font color=&quot;#0E7DAD&quot;&gt;yandex_vpc_network.portal&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;fillOpacity=55;strokeColor=#0E7DAD;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#0D5091;fontSize=17;align=left;verticalAlign=top;spacingTop=12;spacingLeft=18;" vertex="1" parent="region-boundary">
+            <mxGeometry x="80" y="350" width="3260" height="650" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="infra-route" placeholders="1" c4Name="Egress route table" c4Type="InfrastructureNode" technology="Yandex VPC Route Table" description="Default route sends outbound traffic to the managed NAT gateway." management="terraform" scope="deployment" terraformAddress="yandex_vpc_route_table.egress" terraformResourceType="yandex_vpc_route_table" dependsOnRefs="node-vpc,infra-nat" securityZone="analytics-portal" availabilityZone="regional" dataClass="network-policy" label="&lt;b&gt;[Terraform] Route Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;0.0.0.0/0 → NAT gateway&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="node-vpc">
+            <mxGeometry x="2230" y="280" width="440" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="infra-sg" placeholders="1" c4Name="Portal node Security Group" c4Type="InfrastructureNode" technology="Yandex VPC Security Group" description="Ingress application port from allowlist and NLB health checks; no SSH." management="terraform" scope="deployment" terraformAddress="yandex_vpc_security_group.portal_nodes" terraformResourceType="yandex_vpc_security_group" dependsOnRefs="node-vpc" securityZone="analytics-portal" availabilityZone="regional" dataClass="network-policy" label="&lt;b&gt;[Terraform] Security Group&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;allowlist: TCP/80 · healthchecks&lt;br&gt;no SSH · egress via route/NAT&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B91C1C;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="node-vpc">
+            <mxGeometry x="600" y="100" width="560" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="infra-nat" placeholders="1" c4Name="Managed NAT Gateway" c4Type="InfrastructureNode" technology="Yandex VPC Shared Egress Gateway" description="Regional outbound-only gateway referenced by the VPC route table; no inbound path." management="terraform" scope="deployment" terraformAddress="yandex_vpc_gateway.egress" terraformResourceType="yandex_vpc_gateway" dependsOnRefs="" securityZone="egress" availabilityZone="regional" dataClass="network" label="&lt;b&gt;[Terraform] Managed NAT&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;outbound only · no inbound path&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C2410C;strokeColor=#9A3412;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="node-vpc">
+            <mxGeometry x="2720" y="280" width="420" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="subnet-a" placeholders="1" c4Name="Private subnet A" c4Type="DeploymentNode" technology="Yandex VPC Subnet" description="Private subnet in ru-central1-a." management="terraform" scope="deployment" terraformAddress="yandex_vpc_subnet.app[&quot;ru-central1-a&quot;]" terraformResourceType="yandex_vpc_subnet" dependsOnRefs="node-vpc,infra-route" securityZone="private-app" availabilityZone="ru-central1-a" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Private subnet A&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ru-central1-a · 10.40.10.0/24 · route table attached&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#0D5091;fontSize=15;align=left;verticalAlign=top;spacingTop=12;spacingLeft=15;" vertex="1" parent="node-vpc">
+            <mxGeometry x="100" y="280" width="980" height="290" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="subnet-b" placeholders="1" c4Name="Private subnet B" c4Type="DeploymentNode" technology="Yandex VPC Subnet" description="Private subnet in ru-central1-b." management="terraform" scope="deployment" terraformAddress="yandex_vpc_subnet.app[&quot;ru-central1-b&quot;]" terraformResourceType="yandex_vpc_subnet" dependsOnRefs="node-vpc,infra-route" securityZone="private-app" availabilityZone="ru-central1-b" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Private subnet B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;ru-central1-b · 10.40.20.0/24 · route table attached&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=2;fontColor=#115E59;fontSize=15;align=left;verticalAlign=top;spacingTop=12;spacingLeft=15;" vertex="1" parent="node-vpc">
+            <mxGeometry x="1160" y="280" width="980" height="290" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="safety-note" placeholders="1" c4Name="Security invariant" c4Type="Component" technology="Architecture guardrail" description="No clinical payload, credentials or source-of-truth data in this portal slice." management="manual-operation" scope="deployment" owner="Security + Data Governance" manualReason="Enforced jointly by architecture, policy, contracts and tests." label="&lt;b&gt;Жёсткая граница данных&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Только non-clinical portal traffic.&lt;br&gt;Нет medical records/patient payload, secrets в tfvars/state/tags/logs&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#B91C1C;strokeWidth=2;fontColor=#991B1B;fontSize=14;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="node-vpc">
+            <mxGeometry x="2230" y="450" width="910" height="120" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="vm-a" placeholders="1" c4Name="Portal VM A" c4Type="DeploymentNode" technology="Yandex Compute VM standard-v3" description="2 vCPU, 4 GiB RAM, 32 GiB boot SSD, no public IP." management="terraform" scope="deployment" terraformAddress="yandex_compute_instance.portal[&quot;ru-central1-a&quot;]" terraformResourceType="yandex_compute_instance" dependsOnRefs="subnet-a,infra-sg,disk-a,image-data" securityZone="private-app" availabilityZone="ru-central1-a" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Portal VM-A&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;standard-v3 · 2 vCPU · 4 GiB&lt;br&gt;boot SSD 32 GiB · nat=false · no SSH&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=top;spacingTop=14;spacing=8;" vertex="1" parent="subnet-a">
+            <mxGeometry x="45" y="80" width="600" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="runtime-a" placeholders="1" c4Name="Portal runtime A" c4Type="ContainerInstance" technology="cloud-init + Nginx" description="Static non-clinical lab endpoint and /healthz." management="terraform" scope="runtime" managedByRef="vm-a" abstraction="true" dataClass="non-clinical" label="&lt;b&gt;cloud-init runtime&lt;/b&gt; · Nginx + /healthz">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;strokeWidth=1;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="vm-a">
+            <mxGeometry x="35" y="98" width="530" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="disk-a" placeholders="1" c4Name="Portal data disk A" c4Type="InfrastructureNode" technology="Yandex Compute Disk network-ssd" description="64 GiB cache and telemetry buffer; not a source of truth." management="terraform" scope="deployment" terraformAddress="yandex_compute_disk.portal_data[&quot;ru-central1-a&quot;]" terraformResourceType="yandex_compute_disk" dependsOnRefs="" securityZone="private-app" availabilityZone="ru-central1-a" dataClass="non-clinical-ephemeral" label="&lt;b&gt;[Terraform] Disk-A&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;network-ssd · 64 GiB&lt;br&gt;cache/buffer only&lt;/font&gt;">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#0F766E;strokeColor=#115E59;strokeWidth=2;fontColor=#FFFFFF;fontSize=13;align=center;verticalAlign=middle;spacingTop=10;" vertex="1" parent="subnet-a">
+            <mxGeometry x="690" y="95" width="240" height="135" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="vm-b" placeholders="1" c4Name="Portal VM B" c4Type="DeploymentNode" technology="Yandex Compute VM standard-v3" description="2 vCPU, 4 GiB RAM, 32 GiB boot SSD, no public IP." management="terraform" scope="deployment" terraformAddress="yandex_compute_instance.portal[&quot;ru-central1-b&quot;]" terraformResourceType="yandex_compute_instance" dependsOnRefs="subnet-b,infra-sg,disk-b,image-data" securityZone="private-app" availabilityZone="ru-central1-b" dataClass="non-clinical" label="&lt;b&gt;[Terraform] Portal VM-B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;standard-v3 · 2 vCPU · 4 GiB&lt;br&gt;boot SSD 32 GiB · nat=false · no SSH&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=top;spacingTop=14;spacing=8;" vertex="1" parent="subnet-b">
+            <mxGeometry x="45" y="80" width="600" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="runtime-b" placeholders="1" c4Name="Portal runtime B" c4Type="ContainerInstance" technology="cloud-init + Nginx" description="Static non-clinical lab endpoint and /healthz." management="terraform" scope="runtime" managedByRef="vm-b" abstraction="true" dataClass="non-clinical" label="&lt;b&gt;cloud-init runtime&lt;/b&gt; · Nginx + /healthz">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;strokeWidth=1;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="vm-b">
+            <mxGeometry x="35" y="98" width="530" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="disk-b" placeholders="1" c4Name="Portal data disk B" c4Type="InfrastructureNode" technology="Yandex Compute Disk network-ssd" description="64 GiB cache and telemetry buffer; not a source of truth." management="terraform" scope="deployment" terraformAddress="yandex_compute_disk.portal_data[&quot;ru-central1-b&quot;]" terraformResourceType="yandex_compute_disk" dependsOnRefs="" securityZone="private-app" availabilityZone="ru-central1-b" dataClass="non-clinical-ephemeral" label="&lt;b&gt;[Terraform] Disk-B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;network-ssd · 64 GiB&lt;br&gt;cache/buffer only&lt;/font&gt;">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#0F766E;strokeColor=#115E59;strokeWidth=2;fontColor=#FFFFFF;fontSize=13;align=center;verticalAlign=middle;spacingTop=10;" vertex="1" parent="subnet-b">
+            <mxGeometry x="690" y="95" width="240" height="135" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="person-user" placeholders="1" c4Name="Business user" c4Type="Person" technology="Browser" description="Uses the self-service portal after DNS/TLS/IdP are configured." management="external" scope="runtime" owner="Business domains" manualReason="External user." label="&lt;b&gt;Business user&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;portal access within policy&lt;/font&gt;">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+            <mxGeometry x="70" y="1010" width="260" height="230" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="external-internet" placeholders="1" c4Name="Approved update endpoints" c4Type="Software System" technology="Internet package repositories and telemetry endpoints" description="Destination for explicitly allowed outbound-only traffic." management="external" scope="runtime" owner="External providers" manualReason="External services." label="&lt;b&gt;Approved endpoints&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;updates / telemetry&lt;br&gt;outbound only&lt;/font&gt;">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="4140" y="1560" width="230" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <mxCell id="legend" value="&lt;b&gt;Легенда управления&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#0E7DAD&quot;&gt;сплошной синий&lt;/font&gt; — Terraform resource · &lt;font color=&quot;#736782&quot;&gt;серый пунктир&lt;/font&gt; — manual/bootstrap/out of scope · &lt;font color=&quot;#0F766E&quot;&gt;зелёный&lt;/font&gt; — runtime traffic · &lt;font color=&quot;#C2410C&quot;&gt;оранжевый&lt;/font&gt; — outbound-only/NAT · синий пунктир — resource dependency&lt;br&gt;&lt;br&gt;&lt;b&gt;Безопасность:&lt;/b&gt; private VM имеют nat=false; SSH отсутствует; credentials не входят в tfvars/state/outputs; portal slice не хранит clinical payload. Для production обязательны отдельный remote state, TLS/WAF/IdP, backup/restore, monitoring/alerts и отдельные state/VPC для regulated domains." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#526D82;strokeWidth=2;fontColor=#334E68;fontSize=14;align=left;verticalAlign=top;spacingTop=18;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="500" y="2190" width="3600" height="290" as="geometry"/>
+        </mxCell>
+
+        <object id="rel-r01" c4Type="Relationship" relationshipId="R01" kind="provisioning" protocol="Git" sourceRef="person-engineer" targetRef="component-git" label="commit / review&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Git&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;elbow=vertical;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="person-engineer" target="component-git">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r02" c4Type="Relationship" relationshipId="R02" kind="approval" protocol="human approval" sourceRef="person-engineer" targetRef="component-approval" label="approve saved plan&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;change control&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;dashed=1;dashPattern=8 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="person-engineer" target="component-approval">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r03" c4Type="Relationship" relationshipId="R03" kind="provisioning" protocol="filesystem/Git" sourceRef="component-git" targetRef="component-terraform" label="checkout configuration&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;HCL&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-git" target="component-terraform">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r04" c4Type="Relationship" relationshipId="R04" kind="approval" protocol="approved plan" sourceRef="component-approval" targetRef="component-terraform" label="release approved plan&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;manual gate&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;dashed=1;dashPattern=8 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-approval" target="component-terraform">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r05" c4Type="Relationship" relationshipId="R05" kind="state" protocol="backend protocol" sourceRef="component-terraform" targetRef="store-state" label="init / read / lock / write&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;encrypted backend in prod&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-terraform" target="store-state">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r06" c4Type="Relationship" relationshipId="R06" kind="provisioning" protocol="environment/OIDC" sourceRef="component-terraform" targetRef="store-credentials" label="obtain short-lived identity&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;no secrets in HCL&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-terraform" target="store-credentials">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r07" c4Type="Relationship" relationshipId="R07" kind="provisioning" protocol="Terraform plugin protocol" sourceRef="component-terraform" targetRef="component-provider" label="resource graph&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;plugin protocol&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-terraform" target="component-provider">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r08" c4Type="Relationship" relationshipId="R08" kind="provisioning" protocol="HTTPS" sourceRef="component-provider" targetRef="external-cloud-api" label="create / read / update / delete&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;HTTPS Cloud API&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="component-provider" target="external-cloud-api">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r09" c4Type="Relationship" relationshipId="R09" kind="provisioning" protocol="HTTPS" sourceRef="external-cloud-api" targetRef="account-boundary" label="provision declared resources&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;only after authorized apply&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#404040;strokeWidth=2;endFill=1;strokeColor=#0D5091;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="external-cloud-api" target="account-boundary">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="2700" y="750"/></Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object id="rel-r10" c4Type="Relationship" relationshipId="R10" kind="runtime" protocol="TCP/80 lab" sourceRef="person-user" targetRef="infra-nlb" label="portal request&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;TCP/80 lab · TLS before launch&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#115E59;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="person-user" target="infra-nlb">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r11a" c4Type="Relationship" relationshipId="R11A" kind="runtime" protocol="NLB target membership" sourceRef="infra-nlb" targetRef="infra-target-a" label="attach TG-A&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;ru-central1-a&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#115E59;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=13;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.12;entryX=0;entryY=0.5;" edge="1" parent="1" source="infra-nlb" target="infra-target-a">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r11b" c4Type="Relationship" relationshipId="R11B" kind="runtime" protocol="NLB target membership" sourceRef="infra-nlb" targetRef="infra-target-b" label="attach TG-B&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;ru-central1-b&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#115E59;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=13;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.88;entryX=0;entryY=0.5;" edge="1" parent="1" source="infra-nlb" target="infra-target-b">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r12" c4Type="Relationship" relationshipId="R12" kind="runtime" protocol="TCP/80 + HTTP health" sourceRef="infra-target-a" targetRef="vm-a" label="request + /healthz&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;TG-A → VM-A · TCP/80&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#115E59;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="infra-target-a" target="vm-a">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1130" y="1060"/><mxPoint x="1130" y="1220"/><mxPoint x="1100" y="1220"/><mxPoint x="1100" y="1600"/></Array></mxGeometry>
+          </mxCell>
+        </object>
+        <object id="rel-r13" c4Type="Relationship" relationshipId="R13" kind="runtime" protocol="TCP/80 + HTTP health" sourceRef="infra-target-b" targetRef="vm-b" label="request + /healthz&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;TG-B → VM-B · TCP/80&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#115E59;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="infra-target-b" target="vm-b">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1395" y="1250"/><mxPoint x="2160" y="1250"/><mxPoint x="2160" y="1600"/></Array></mxGeometry>
+          </mxCell>
+        </object>
+        <object id="rel-r14" c4Type="Relationship" relationshipId="R14" kind="dependency" protocol="Terraform reference" sourceRef="vm-a" targetRef="disk-a" label="attach device=data&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Terraform dependency&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#0D5091;strokeWidth=2;endFill=1;strokeColor=#0D5091;dashed=1;dashPattern=6 4;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="vm-a" target="disk-a">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r15" c4Type="Relationship" relationshipId="R15" kind="dependency" protocol="Terraform reference" sourceRef="vm-b" targetRef="disk-b" label="attach device=data&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Terraform dependency&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#0D5091;strokeWidth=2;endFill=1;strokeColor=#0D5091;dashed=1;dashPattern=6 4;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="vm-b" target="disk-b">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r16" c4Type="Relationship" relationshipId="R16" kind="runtime" protocol="default route" sourceRef="vm-a" targetRef="infra-route" label="outbound packet&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;subnet route table&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.4;" edge="1" parent="1" source="vm-a" target="infra-route">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1100" y="1870"/><mxPoint x="2810" y="1870"/><mxPoint x="2810" y="1600"/></Array></mxGeometry>
+          </mxCell>
+        </object>
+        <object id="rel-r17" c4Type="Relationship" relationshipId="R17" kind="runtime" protocol="default route" sourceRef="vm-b" targetRef="infra-route" label="outbound packet&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;subnet route table&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.7;" edge="1" parent="1" source="vm-b" target="infra-route">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2160" y="1900"/><mxPoint x="2840" y="1900"/><mxPoint x="2840" y="1640"/></Array></mxGeometry>
+          </mxCell>
+        </object>
+        <object id="rel-r18" c4Type="Relationship" relationshipId="R18" kind="runtime" protocol="gateway route" sourceRef="infra-route" targetRef="infra-nat" label="0.0.0.0/0&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;gateway_id&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="infra-route" target="infra-nat">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r19" c4Type="Relationship" relationshipId="R19" kind="runtime" protocol="HTTPS outbound" sourceRef="infra-nat" targetRef="external-internet" label="approved outbound only&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;updates / telemetry&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=12;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="infra-nat" target="external-internet">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="rel-r22" c4Type="Relationship" relationshipId="R22" kind="approval" protocol="DNS/TLS/release workflow" sourceRef="manual-postdeploy" targetRef="infra-nlb" label="enable production entry&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;DNS + TLS/WAF + IdP&lt;/font&gt;">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#736782;strokeWidth=2;endFill=1;strokeColor=#736782;dashed=1;dashPattern=8 4;endSize=12;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="manual-postdeploy" target="infra-nlb">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="3070" y="990"/><mxPoint x="870" y="990"/></Array></mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
