@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2026-08-17T12:00:00.000Z" agent="Codex" version="31.1.8" etag="future-2-0-task1" compressed="false">
+  <diagram id="future20-target-c4" name="C4 Container — целевая архитектура">
+    <mxGraphModel dx="3900" dy="2520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3900" pageHeight="2520" math="0" shadow="0" background="#F8FAFC">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;«Будущее 2.0» — целевая архитектура данных и интеграции через год&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="3700" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="C4 Container · domain-owned operational integration + governed data mesh · Analytics только downstream · legacy-связи — серый пунктир" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#486581;" vertex="1" parent="1">
+          <mxGeometry x="40" y="72" width="3700" height="38" as="geometry"/>
+        </mxCell>
+
+        <object placeholders="1" c4Name="Облачная платформа данных и self-service аналитики «Будущее 2.0»" c4Type="SystemScopeBoundary" c4Application="Software System" c4Technology="Cloud, multi-AZ" c4Description="Управляемая аналитическая платформа; операционные команды, бизнес-правила и междоменные workflows принадлежат доменным системам вне границы" label="&lt;b&gt;Облачная платформа данных и self-service аналитики «Будущее 2.0»&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[System Scope Boundary: Software System] · Analytics downstream · без operational business logic&lt;/font&gt;" id="platform-boundary">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;fillOpacity=55;strokeColor=#526D82;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#243B53;fontSize=20;fontStyle=0;align=left;verticalAlign=top;spacingTop=14;spacingLeft=18;container=1;collapsible=0;" vertex="1" parent="1">
+            <mxGeometry x="780" y="150" width="3020" height="1450" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <mxCell id="medical-boundary" value="&lt;b&gt;Защищённый медицинский операционный контур&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Security / regulatory boundary — C4 annotation] · ВНЕ аналитической платформы&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;fillOpacity=75;strokeColor=#C53030;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#9B2C2C;fontSize=16;align=left;verticalAlign=top;spacingTop=12;spacingLeft=14;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="700" height="380" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="medical-exclusion" value="&lt;b&gt;ЗАПРЕТ НА ВХОДЕ:&lt;/b&gt; медкарты, истории болезней, диагнозы, снимки и результаты исследований не попадают в Kafka, raw, DLQ, логи, snapshots и backup. Запрещённый payload отклоняется до записи; сохраняется только hash/metadata security-события." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=2;fontColor=#822727;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="540" width="2730" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="banking-boundary" value="&lt;b&gt;Банковский регулируемый контур&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Security / regulatory boundary — C4 annotation]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;fillOpacity=35;strokeColor=#C2410C;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#9A3412;fontSize=12;align=left;verticalAlign=top;spacingTop=6;spacingLeft=8;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="790" width="330" height="240" as="geometry"/>
+        </mxCell>
+
+        <object placeholders="1" c4Name="Бизнес-пользователь / руководитель" c4Type="Person" c4Technology="" c4Description="Ищет сертифицированные данные и создаёт отчёты в пределах полномочий" label="&lt;b&gt;Бизнес-пользователь&lt;br&gt;/ руководитель&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Person]&lt;/font&gt;" id="person-business">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacingTop=18;" vertex="1" parent="1">
+            <mxGeometry x="50" y="150" width="280" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Команда и владелец данных домена" c4Type="Person" c4Technology="" c4Description="Публикует data products, контракты и проверки качества" label="&lt;b&gt;Команда / Data Owner&lt;br&gt;домена&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Person]&lt;/font&gt;" id="person-domain-team">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;fillColor=#083F75;strokeColor=#06315C;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacingTop=18;" vertex="1" parent="1">
+            <mxGeometry x="420" y="150" width="280" height="165" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="EHR / PACS клиник" c4Type="External Software System" c4Technology="EHR, PACS/VNA" c4Description="Хранит медкарты, истории, снимки и результаты исследований" label="&lt;b&gt;EHR / PACS клиник&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System: EHR, PACS/VNA]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Медкарты, истории, снимки,&lt;br&gt;результаты исследований&lt;/font&gt;" id="external-medical">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="70" y="465" width="280" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Медицинская ИИ-платформа" c4Type="External Software System" c4Technology="Python, source-side sanitized telemetry exporter" c4Description="Обрабатывает медицинские данные только внутри медицинского контура; отдельный exporter агрегирует и очищает Ops-телеметрию до выхода из контура" label="&lt;b&gt;Медицинская ИИ-платформа&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System: Python]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Диагностика + source-side&lt;br&gt;&lt;b&gt;sanitized Ops exporter&lt;/b&gt;&lt;/font&gt;" id="external-ai">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="410" y="465" width="280" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Финтех-сервисы / Core Banking" c4Type="External Software System" c4Technology="Go, Java, domain databases, Saga/process manager" c4Description="Владеют финансовыми бизнес-правилами, командами и workflows; используют outbox/idempotency и публикуют разрешённый финансовый data product" esbCapabilityRefs="business-rules,domain-flc,operational-workflow,saga,outbox,idempotency" label="&lt;b&gt;Финтех / Core Banking&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System: Go, Java]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Business rules · Saga/workflow&lt;br&gt;outbox · idempotency · собственные БД&lt;/font&gt;" id="external-fintech">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="50" y="820" width="280" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Корпоративные и административные системы клиник" c4Type="External Software System" c4Technology="ERP, HR, billing, scheduling, inventory, domain workflows" c4Description="Владеют неклиническими бизнес-правилами, командами и workflows: счета, запись, персонал, оборудование и инвентаризация; публикуют data products через outbox/adapters" esbCapabilityRefs="business-rules,domain-flc,operational-workflow,adapters,outbox,idempotency" label="&lt;b&gt;Corporate + Clinic Admin&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System: ERP / HR / Billing / Inventory]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Business rules · workflow · adapters&lt;br&gt;outbox · только неклинические данные&lt;/font&gt;" id="external-corporate">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="410" y="820" width="280" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Новые бизнесы" c4Type="External Software System" c4Technology="Pharma, medical electronics, future domain services" c4Description="Каждый новый домен владеет бизнес-правилами, operational API/events, workflows и adapters; аналитический data product подключается по стандартному контракту без изменений центрального DWH" esbCapabilityRefs="business-rules,domain-flc,operational-workflow,adapters,outbox,idempotency" label="&lt;b&gt;Новые бизнесы&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software Systems]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Domain services · workflow · adapters&lt;br&gt;Pharma · электроника · future domains&lt;/font&gt;" id="external-new-business">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="50" y="1070" width="280" height="180" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Legacy-контур" c4Type="External Software System" c4Technology="SQL Server 2008, PowerBuilder, Power BI custom, Apache Camel" c4Description="Существующие allowlisted маршруты поддерживаются до consumer sign-off и cutover; inventory и strangler по функциям; новая логика запрещена" label="&lt;b&gt;Legacy-контур&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;SQL Server 2008 · PowerBuilder · Camel&lt;br&gt;existing routes до cutover&lt;br&gt;&lt;b&gt;inventory/strangler · без новой логики&lt;/b&gt;&lt;/font&gt;" id="external-legacy">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B8B3BF;strokeColor=#736782;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="410" y="1070" width="280" height="195" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Корпоративный IdP" c4Type="External Software System" c4Technology="OIDC/OAuth2, MFA" c4Description="Аутентификация и атрибуты пользователя" label="&lt;b&gt;Корпоративный IdP&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External Software System: OIDC / MFA]&lt;/font&gt;" id="external-idp">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="230" y="1340" width="310" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Портал самообслуживания" c4Type="Container" c4Technology="Web SPA, React/TypeScript" c4Description="Каталог, конструктор отчётов, запросы доступа, расписания" label="&lt;b&gt;Портал самообслуживания&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Web SPA]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Каталог, конструктор отчётов,&lt;br&gt;запросы доступа и расписания&lt;/font&gt;" id="container-portal">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="900" y="275" width="360" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Portal API и сервис отчётов" c4Type="Container" c4Technology="Java/Go" c4Description="Выполняет и экспортирует отчёты, проверяет права и управляет расписаниями; состояние хранит в отдельном Report Metadata Store" label="&lt;b&gt;Portal API / Report Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Java/Go]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Выполнение · экспорт · snapshots&lt;br&gt;access workflow · расписания&lt;/font&gt;" id="container-report-api">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1350" y="275" width="360" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Power BI" c4Type="Container" c4Technology="Power BI" c4Description="Сохраняемый BI-инструмент без прямого доступа к DWH и raw" label="&lt;b&gt;Power BI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Power BI]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Дашборды и ad hoc только через&lt;br&gt;управляемый семантический слой&lt;/font&gt;" id="container-power-bi">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1800" y="275" width="360" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Семантический слой и реестр метрик" c4Type="Container" c4Technology="dbt Semantic Layer / Cube / managed equivalent" c4Description="Единые определения KPI и маршрутизация запросов в interactive SQL или fast OLAP" label="&lt;b&gt;Семантический слой / реестр метрик&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Semantic Layer]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Единые KPI и измерения;&lt;br&gt;маршрутизация запросов&lt;/font&gt;" id="container-semantic">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2250" y="275" width="400" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Хранилище метаданных отчётов" c4Type="Container" c4Technology="PostgreSQL" c4Description="Хранит определения, расписания, статусы и ссылки на воспроизводимые snapshots отчётов; не хранит клиническое содержимое" label="&lt;b&gt;Report Metadata Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: PostgreSQL]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Definitions · schedules · status&lt;br&gt;snapshot references · no clinical payload&lt;/font&gt;" id="container-report-metadata">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2720" y="275" width="340" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Analytics Ingestion &amp; Contract Gateway" c4Type="Container" c4Technology="Kafka/Event Mesh, Schema Registry, API Gateway, Debezium/Connect" c4Description="Только доставка data products в Analytics: protocol mediation/routing, структурный ФЛК, schema compatibility, allowlist/DLP и durable transport. Retry topics/quarantine/DLQ допускают только разрешённый payload. Не принимает business commands и не содержит бизнес-логики." esbCapabilityRefs="protocol-mediation,technical-flc,schema-routing,durable-transport,bounded-retry,non-clinical-dlq" clinicalPayloadPolicy="deny-before-write" dlqPayloadPolicy="non-clinical-only" label="&lt;b&gt;Analytics Ingestion &amp;amp; Contract Gate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: API Gateway + Event Mesh/Kafka + CDC]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;protocol routing · структурный ФЛК · schema/DLP&lt;br&gt;durable delivery · non-clinical retry/DLQ · dedup&lt;br&gt;&lt;b&gt;data products only · no business logic&lt;/b&gt;&lt;/font&gt;" id="container-ingestion">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="900" y="680" width="390" height="235" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Доменные transformation pipelines × N" c4Type="Container" c4Technology="Flink, Airflow, Spark, dbt, Kubernetes" c4Description="Отдельный runtime на домен выполняет streaming и batch/ELT transformations, семантический ФЛК/DQ и оркестрацию только data pipelines. Checkpoints, idempotent writes, bounded retry, replay и reconciliation обеспечивают надёжность; operational business workflows остаются в доменных сервисах." esbCapabilityRefs="stream-transform,batch-transform,data-pipeline-orchestration,semantic-flc,idempotent-consumer,checkpoint,replay,reconciliation" businessWorkflowPolicy="domain-owned-outside-analytics" label="&lt;b&gt;Доменные transformation pipelines × N&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container per domain: Flink + Airflow/Spark/dbt]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;stream transforms · batch/ELT&lt;br&gt;семантический ФЛК/DQ · pipeline orchestration&lt;br&gt;checkpoint · idempotent write · replay&lt;/font&gt;" id="container-processing">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1370" y="680" width="400" height="235" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Доменные data spaces и products × N" c4Type="Container" c4Technology="Object Storage, Parquet, Apache Iceberg" c4Description="Повторяемый отдельный storage/data product deployment на домен: cloud account/project, namespace, KMS и compute quota; allowed raw → validated → published" label="&lt;b&gt;Доменные data spaces / products × N&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container per domain: Object Storage + Parquet/Iceberg]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Clinic Admin · Fintech · Corporate · AI Ops · New&lt;br&gt;allowed raw → validated → published&lt;br&gt;отдельные account/project · KMS · compute quota&lt;/font&gt;" id="container-domain-lakehouse">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1850" y="665" width="430" height="265" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Корпоративный KPI Data Product" c4Type="Container" c4Technology="Apache Iceberg tables" c4Description="Сертифицированные выходы доменов, общие измерения и агрегаты для сквозных KPI; материализуется Processing-контейнером" label="&lt;b&gt;Корпоративный KPI Data Product&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Apache Iceberg tables]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Только certified outputs;&lt;br&gt;общие измерения и сквозные KPI;&lt;br&gt;без клинического содержимого&lt;/font&gt;" id="container-enterprise-kpi">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2370" y="680" width="390" height="235" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Интерактивный SQL" c4Type="Container" c4Technology="Trino / cloud equivalent" c4Description="Ad hoc запросы к опубликованным data products с workload isolation и autoscaling" label="&lt;b&gt;Интерактивный SQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Trino / cloud equivalent]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Governed ad hoc SQL&lt;br&gt;autoscale · workload isolation&lt;/font&gt;" id="container-trino">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2850" y="680" width="350" height="235" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Быстрый OLAP serving store" c4Type="Container" c4Technology="ClickHouse / cloud MPP equivalent" c4Description="Материализованные представления, агрегаты и кэш для типовых отчётов" label="&lt;b&gt;Fast OLAP Serving Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: ClickHouse / cloud MPP]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Materialized views · aggregates · cache&lt;br&gt;для типовых отчётов и дашбордов&lt;/font&gt;" id="container-clickhouse">
+          <mxCell style="shape=cylinder3;size=18;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="3290" y="680" width="350" height="235" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Каталог, качество и lineage" c4Type="Container" c4Technology="DataHub/OpenMetadata, OpenLineage, DQ engine" c4Description="Владельцы, контракты, классификация, реестр структурных и семантических правил ФЛК, качество, freshness и сертификация" label="&lt;b&gt;Каталог · Quality · Lineage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Data Catalog + OpenLineage + DQ]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Owner · contract · classification · ФЛК rules&lt;br&gt;freshness/SLA · quality · certification&lt;/font&gt;" id="container-catalog">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="900" y="1110" width="420" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Policy &amp; Privacy Enforcement Service" c4Type="Container" c4Technology="OPA/Ranger" c4Description="RBAC+ABAC, RLS/CLS, masking, purpose-based access и policy-as-code; использует managed KMS/HSM" label="&lt;b&gt;Policy &amp;amp; Privacy Enforcement&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: OPA/Ranger; uses managed KMS/HSM]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;RBAC+ABAC · RLS/CLS · masking&lt;br&gt;purpose-based access · tokenization&lt;/font&gt;" id="container-policy">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1420" y="1110" width="420" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Audit и Observability" c4Type="Container" c4Technology="OpenTelemetry, Prometheus/Grafana, immutable audit/SIEM" c4Description="Принимает correlation IDs, retry/DLQ lag, pipeline SLI/SLO, data health и неизменяемый аудит доступа/выгрузок без business payload" label="&lt;b&gt;Audit &amp;amp; Observability&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: OpenTelemetry + immutable audit/SIEM]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;correlation · retry/DLQ lag · pipeline SLO&lt;br&gt;data health · access audit · no payload&lt;/font&gt;" id="container-observability">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="1940" y="1110" width="420" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Backup &amp; DR Orchestrator" c4Type="Container" c4Technology="Managed backup/restore control service" c4Description="Оркестрирует snapshots, cross-region copies и проверяемые restore/DR tests для зарегистрированных stateful-контейнеров; retries, replay, reconciliation и business workflows ему не принадлежат" esbCapabilityRefs="backup,restore,disaster-recovery" label="&lt;b&gt;Backup &amp;amp; DR Orchestrator&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: managed backup/restore control]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;snapshots · cross-region copies&lt;br&gt;restore/DR tests · evidence&lt;br&gt;no retry/saga orchestration&lt;/font&gt;" id="container-backup">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2460" y="1110" width="420" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Domain Provisioning Control Plane" c4Type="Container" c4Technology="Internal platform service, IaC/GitOps APIs" c4Description="Исполняемый control-plane сервис применяет шаблоны и через cloud APIs создаёт отдельный account/project, namespace, bucket, topic, роли, ключи, бюджет, DQ и мониторинг нового домена" label="&lt;b&gt;Domain Provisioning Control Plane&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Internal platform service + IaC/GitOps APIs]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Отдельный account/project · bucket · topic&lt;br&gt;roles/KMS · quota/budget · DQ/observability&lt;/font&gt;" id="container-domain-factory">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=8;shadow=1;" vertex="1" parent="1">
+            <mxGeometry x="2980" y="1110" width="500" height="220" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Строит и сохраняет отчёты" c4Type="Relationship" c4Technology="HTTPS, OIDC" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Строит и сохраняет отчёты&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[HTTPS, OIDC]&lt;/font&gt;" id="rel-user-portal">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="person-business" target="container-portal">
+            <mxGeometry x="0.2" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="190" y="335"/>
+                <mxPoint x="850" y="335"/>
+                <mxPoint x="850" y="370"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Использует API отчётов" c4Type="Relationship" c4Technology="HTTPS/JSON" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Выполняет отчёт&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[HTTPS/JSON]&lt;/font&gt;" id="rel-portal-api">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="container-portal" target="container-report-api">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Ищет сертифицированные наборы" c4Type="Relationship" c4Technology="REST" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Поиск certified datasets&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[REST]&lt;/font&gt;" id="rel-portal-catalog">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#0F766E;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="container-portal" target="container-catalog">
+            <mxGeometry x="0" y="-16" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="850" y="370"/>
+                <mxPoint x="850" y="1220"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Открывает встроенный BI-дашборд" c4Type="Relationship" c4Technology="Power BI Embed, HTTPS" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Открывает embedded dashboard&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Power BI Embed / HTTPS]&lt;/font&gt;" id="rel-portal-powerbi">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#5B21B6;strokeWidth=2;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-portal" target="container-power-bi">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1080" y="482"/>
+                <mxPoint x="1980" y="482"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Запрашивает управляемые метрики" c4Type="Relationship" c4Technology="SQL/REST" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Запрашивает метрики&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL/REST]&lt;/font&gt;" id="rel-api-semantic">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-report-api" target="container-semantic">
+            <mxGeometry x="0" y="-16" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1530" y="235"/>
+                <mxPoint x="2450" y="235"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Сохраняет метаданные отчёта" c4Type="Relationship" c4Technology="SQL/TLS" c4Description="S1/S5" label="Сохраняет definitions / schedules&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL/TLS]&lt;/font&gt;" id="rel-api-report-metadata">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#475569;strokeWidth=2;endFill=1;strokeColor=#64748B;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-report-api" target="container-report-metadata">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1530" y="515"/>
+                <mxPoint x="2890" y="515"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Проверяет право и оформляет access request" c4Type="Relationship" c4Technology="Policy API" c4Description="S4" label="&lt;b&gt;[S4]&lt;/b&gt; Authorize report / access request&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Policy API]&lt;/font&gt;" id="rel-api-policy">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#991B1B;strokeWidth=2;endFill=1;strokeColor=#B91C1C;dashed=1;dashPattern=6 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-report-api" target="container-policy">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1340" y="520"/>
+                <mxPoint x="1340" y="1050"/>
+                <mxPoint x="1630" y="1050"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Запрашивает управляемые метрики" c4Type="Relationship" c4Technology="DirectQuery/SQL" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; DirectQuery&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL]&lt;/font&gt;" id="rel-bi-semantic">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="container-power-bi" target="container-semantic">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Маршрутизирует ad hoc запрос" c4Type="Relationship" c4Technology="SQL" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Глубокий ad hoc&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL]&lt;/font&gt;" id="rel-semantic-trino">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-semantic" target="container-trino">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2680" y="525"/>
+                <mxPoint x="2800" y="525"/>
+                <mxPoint x="2800" y="650"/>
+                <mxPoint x="3025" y="650"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Маршрутизирует быстрый отчёт" c4Type="Relationship" c4Technology="SQL" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Типовой отчёт / dashboard&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL]&lt;/font&gt;" id="rel-semantic-clickhouse">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=11;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-semantic" target="container-clickhouse">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2680" y="530"/>
+                <mxPoint x="3465" y="530"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Передаёт минимально необходимый клинический контекст" c4Type="Relationship" c4Technology="FHIR/DICOMweb, mTLS" c4Description="Только внутри медицинского контура; purpose/consent check; вне Analytics" sourceRef="external-medical" targetRef="external-ai" dataClass="clinical-protected" scope="medical-only" label="min clinical context · FHIR/DICOMweb · mTLS" id="rel-med-ai">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#9B2C2C;strokeWidth=2;endFill=1;strokeColor=#C53030;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFF5F5;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="external-medical" target="external-ai">
+            <mxGeometry x="0" y="-12" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="210" y="430"/>
+                <mxPoint x="550" y="430"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Возвращает результат ИИ и provenance" c4Type="Relationship" c4Technology="FHIR/DICOMweb, mTLS" c4Description="AI result, model version и provenance возвращаются в EHR/PACS только внутри медицинского контура; вне Analytics" sourceRef="external-ai" targetRef="external-medical" dataClass="clinical-protected" scope="medical-only" label="AI result + model/provenance · FHIR/DICOMweb · mTLS" id="rel-ai-med-result">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#9B2C2C;strokeWidth=2;endFill=1;strokeColor=#C53030;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFF5F5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="external-ai" target="external-medical">
+            <mxGeometry x="0" y="12" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="550" y="690"/>
+                <mxPoint x="210" y="690"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует агрегированную техническую телеметрию" c4Type="Relationship" c4Technology="Events" c4Description="S4; без prompt/output/diagnosis/patient ID" sourceRef="external-ai" targetRef="container-ingestion" scenarioRefs="S4" clinicalPayload="forbidden" dataClass="sanitized-ops-only" label="&lt;b&gt;[S4]&lt;/b&gt; aggregate AI Ops only&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Events]&lt;/font&gt;" id="rel-ai-ingestion">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#991B1B;strokeWidth=2;endFill=1;strokeColor=#B91C1C;dashed=1;dashPattern=6 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.27;" edge="1" parent="1" source="external-ai" target="container-ingestion">
+            <mxGeometry x="0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="800" y="560"/>
+                <mxPoint x="800" y="744"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует финансовый data product" c4Type="Relationship" c4Technology="Transactional outbox, CDC, Kafka, mTLS" c4Description="S2; data product delivery only, no operational commands" sourceRef="external-fintech" targetRef="container-ingestion" scenarioRefs="S2" deliverySemantics="at-least-once" idempotencyKey="required" dataClass="financial-allowlisted" label="&lt;b&gt;[S2]&lt;/b&gt; outbox → CDC → versioned finance event" id="rel-fintech-ingestion">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#0F766E;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.44;" edge="1" parent="1" source="external-fintech" target="container-ingestion">
+            <mxGeometry x="-0.15" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="190" y="1038"/>
+                <mxPoint x="740" y="1038"/>
+                <mxPoint x="740" y="783"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует корпоративный data product" c4Type="Relationship" c4Technology="CDC/API/batch; outbox for new events" c4Description="S2; data product delivery only, no operational commands" sourceRef="external-corporate" targetRef="container-ingestion" scenarioRefs="S2" deliverySemantics="at-least-once" idempotencyKey="required-for-events" dataClass="non-clinical-only" label="&lt;b&gt;[S2]&lt;/b&gt; versioned corporate CDC/API/batch&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;outbox for new events&lt;/font&gt;" id="rel-corporate-ingestion">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#0F766E;strokeWidth=2;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.60;" edge="1" parent="1" source="external-corporate" target="container-ingestion">
+            <mxGeometry x="0.15" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="820" y="910"/>
+                <mxPoint x="820" y="821"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Подключается по стандартному контракту" c4Type="Relationship" c4Technology="API/events/batch; outbox for event producers" c4Description="S3; data product onboarding only, no operational commands" sourceRef="external-new-business" targetRef="container-ingestion" scenarioRefs="S3" deliverySemantics="at-least-once" idempotencyKey="required" dataClass="allowlisted-by-contract" label="&lt;b&gt;[S3]&lt;/b&gt; standard data-product contract&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;API / outbox-events / batch&lt;/font&gt;" id="rel-new-ingestion">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#9A3412;strokeWidth=3;endFill=1;strokeColor=#C2410C;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.77;" edge="1" parent="1" source="external-new-business" target="container-ingestion">
+            <mxGeometry x="-0.1" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="190" y="1300"/>
+                <mxPoint x="750" y="1300"/>
+                <mxPoint x="750" y="861"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Передаёт разрешённые исторические данные на время миграции" c4Type="Relationship" c4Technology="Read-only views / batch; watermark and count/hash totals" c4Description="Односторонняя переходная связь; no write-back; cutover после reconciliation и consumer sign-off" sourceRef="external-legacy" targetRef="container-ingestion" scenarioRefs="S5" deliverySemantics="one-way-read-only" label="&lt;b&gt;[Переход]&lt;/b&gt; one-way batch · watermark&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;count/hash reconcile · no write-back&lt;/font&gt;" id="rel-legacy-ingestion">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#59636E;strokeWidth=2;endFill=1;strokeColor=#7B8794;dashed=1;dashPattern=8 5;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.93;" edge="1" parent="1" source="external-legacy" target="container-ingestion">
+            <mxGeometry x="0.15" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="800" y="1168"/>
+                <mxPoint x="800" y="900"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Передаёт принятый event или batch manifest в доменный pipeline" c4Type="Relationship" c4Technology="Kafka consumer group / batch manifest" c4Description="S2/S3; только после contract, structural FLC, allowlist и DLP; idempotent consumer, bounded retry and replay" sourceRef="container-ingestion" targetRef="container-processing" scenarioRefs="S2,S3,S5" deliverySemantics="at-least-once" idempotencyKey="required" dataClass="non-clinical-or-allowlisted" label="&lt;b&gt;[S2/S3/S5]&lt;/b&gt; accepted event / batch manifest&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;idempotent consumer · bounded retry/replay&lt;/font&gt;" id="rel-ingestion-processing">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#0F766E;strokeWidth=3;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-ingestion" target="container-processing">
+            <mxGeometry x="-0.08" y="-12" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1095" y="950"/>
+                <mxPoint x="1570" y="950"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Преобразует и атомарно публикует доменные data products" c4Type="Relationship" c4Technology="Flink stream; Airflow/Spark/dbt batch; Iceberg" c4Description="S2/S5; watermark/checkpoint, semantic FLC/DQ, idempotent partitions and reconciliation" sourceRef="container-processing" targetRef="container-domain-lakehouse" scenarioRefs="S2,S5" label="&lt;b&gt;[S2/S5]&lt;/b&gt; stream + batch read/write&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;checkpoint/watermark · ФЛК/DQ · atomic publish&lt;/font&gt;" id="rel-processing-lakehouse">
+          <mxCell style="startArrow=blockThin;startFill=1;endArrow=blockThin;html=1;fontSize=10;fontColor=#0F766E;strokeWidth=3;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="container-processing" target="container-domain-lakehouse">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Материализует корпоративные KPI" c4Type="Relationship" c4Technology="dbt/Iceberg" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Certified products → shared KPI&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[dbt/Iceberg]&lt;/font&gt;" id="rel-processing-kpi">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-processing" target="container-enterprise-kpi">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1570" y="642"/>
+                <mxPoint x="2565" y="642"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Запрашивает опубликованные data products" c4Type="Relationship" c4Technology="SQL over Iceberg" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Query published products&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[SQL over Iceberg]&lt;/font&gt;" id="rel-trino-lakehouse">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#5B21B6;strokeWidth=2;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-trino" target="container-domain-lakehouse">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="3025" y="1025"/>
+                <mxPoint x="2065" y="1025"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует быстрые агрегаты" c4Type="Relationship" c4Technology="Incremental load" c4Description="S1" label="&lt;b&gt;[S1]&lt;/b&gt; Materialized aggregates&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[incremental load]&lt;/font&gt;" id="rel-kpi-clickhouse">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#5B21B6;strokeWidth=3;endFill=1;strokeColor=#7C3AED;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-enterprise-kpi" target="container-clickhouse">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2565" y="960"/>
+                <mxPoint x="3465" y="960"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует код и контракты домена" c4Type="Relationship" c4Technology="Git, CI/CD" c4Description="S2" label="&lt;b&gt;[S2]&lt;/b&gt; Публикует pipeline / contract&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Git + CI/CD]&lt;/font&gt;" id="rel-team-factory">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#0F766E;strokeWidth=3;endFill=1;strokeColor=#0F766E;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="person-domain-team" target="container-domain-factory">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="560" y="125"/>
+                <mxPoint x="3700" y="125"/>
+                <mxPoint x="3700" y="1220"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Создаёт изолированный runtime домена" c4Type="Relationship" c4Technology="IaC/GitOps" c4Description="S2/S3; provisions topics, schemas/ACL, service identities, quotas, checkpoints and retry policy; no mappings or business logic" label="&lt;b&gt;[S2/S3]&lt;/b&gt; Provision domain runtime&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;topics/ACL · identity · quota · retry policy&lt;/font&gt;" id="rel-factory-processing">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#9A3412;strokeWidth=2;endFill=1;strokeColor=#C2410C;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="container-domain-factory" target="container-processing">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2930" y="1220"/>
+                <mxPoint x="2930" y="1415"/>
+                <mxPoint x="1360" y="1415"/>
+                <mxPoint x="1360" y="798"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Публикует lineage и результаты семантического ФЛК" c4Type="Relationship" c4Technology="OpenLineage/DQ API" c4Description="S2/S4" label="&lt;b&gt;[S2/S4]&lt;/b&gt; semantic ФЛК / DQ / lineage&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[OpenLineage + DQ API]&lt;/font&gt;" id="rel-processing-catalog">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#475569;strokeWidth=2;endFill=1;strokeColor=#64748B;dashed=1;dashPattern=5 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="container-processing" target="container-catalog">
+            <mxGeometry x="0.15" y="14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1570" y="1020"/>
+                <mxPoint x="1360" y="1020"/>
+                <mxPoint x="1360" y="1220"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Аутентифицирует и передаёт атрибуты" c4Type="Relationship" c4Technology="OIDC/OAuth2, MFA" c4Description="S4" label="&lt;b&gt;[S4]&lt;/b&gt; Identity + attributes&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[OIDC/OAuth2, MFA]&lt;/font&gt;" id="rel-idp-policy">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#991B1B;strokeWidth=3;endFill=1;strokeColor=#B91C1C;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="external-idp" target="container-policy">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Проверяет право и применяет RLS/CLS" c4Type="Relationship" c4Technology="Policy API" c4Description="S4" label="&lt;b&gt;[S4]&lt;/b&gt; Authorize + RLS/CLS/masking&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[Policy API]&lt;/font&gt;" id="rel-policy-semantic">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#991B1B;strokeWidth=3;endFill=1;strokeColor=#B91C1C;dashed=1;dashPattern=6 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="container-policy" target="container-semantic">
+            <mxGeometry x="0" y="-16" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1630" y="1380"/>
+                <mxPoint x="820" y="1380"/>
+                <mxPoint x="820" y="500"/>
+                <mxPoint x="2450" y="500"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Отправляет технические метрики и аудит доступа" c4Type="Relationship" c4Technology="OpenTelemetry/audit events" c4Description="S4/S5" label="&lt;b&gt;[S4/S5]&lt;/b&gt; Metrics / audit / data health&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;[OpenTelemetry + audit events]&lt;/font&gt;" id="rel-semantic-observability">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#166534;strokeWidth=2;endFill=1;strokeColor=#15803D;dashed=1;dashPattern=5 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-semantic" target="container-observability">
+            <mxGeometry x="0" y="-16" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="3750" y="500"/>
+                <mxPoint x="3750" y="1060"/>
+                <mxPoint x="2150" y="1060"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Резервирует доменные data products" c4Type="Relationship" c4Technology="Versioning/geo-backup" c4Description="S5" label="&lt;b&gt;[S5]&lt;/b&gt; Versioned backup / restore test" id="rel-lakehouse-backup">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#166534;strokeWidth=2;endFill=1;strokeColor=#15803D;dashed=1;dashPattern=5 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="container-domain-lakehouse" target="container-backup">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2065" y="1000"/>
+                <mxPoint x="2670" y="1000"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Резервирует serving store" c4Type="Relationship" c4Technology="Snapshot/replication" c4Description="S5" label="&lt;b&gt;[S5]&lt;/b&gt; Snapshot / replication" id="rel-clickhouse-backup">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#166534;strokeWidth=2;endFill=1;strokeColor=#15803D;dashed=1;dashPattern=5 4;endSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="container-clickhouse" target="container-backup">
+            <mxGeometry x="0" y="-14" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="3465" y="1040"/>
+                <mxPoint x="2910" y="1040"/>
+                <mxPoint x="2910" y="1220"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <mxCell id="cross-cutting-controls" value="&lt;b&gt;Поперечные требования для КАЖДОГО контейнера:&lt;/b&gt; policy enforcement в точках ingress/API/semantic/query/storage · payload-free audit/telemetry · encryption/KMS · SLO · stateful-компоненты зарегистрированы в Backup &amp;amp; DR Orchestrator. Integration reliability распределена по слоям и раскрыта ниже." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#64748B;strokeWidth=1;dashed=1;dashPattern=5 4;fontColor=#334E68;fontSize=13;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="900" y="1470" width="2700" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-mapping-header" value="&lt;b&gt;Куда переезжают функции Apache Camel / ESB&lt;/b&gt; &lt;font style=&quot;font-size:12px&quot;&gt;[Responsibility mapping — C4 annotation; не новая центральная ESB]&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1620" width="3760" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-map-domain" value="&lt;b&gt;1 · Доменные прикладные сервисы&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Бизнес-правила и доменный ФЛК; operational commands/API/events; Saga/process manager для long-running workflow; adapters, transactional outbox и idempotency. &lt;b&gt;Вне Analytics.&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F1F5;strokeColor=#736782;strokeWidth=2;fontColor=#4A4453;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1670" width="720" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-map-gateway" value="&lt;b&gt;2 · Analytics Ingestion &amp;amp; Contract Gate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Protocol mediation/routing; структурный ФЛК; schema compatibility; allowlist/DLP; durable event transport и bounded retry. Quarantine/DLQ — только для разрешённого payload. &lt;b&gt;Без business logic.&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0E7DAD;strokeWidth=2;fontColor=#0D5091;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1670" width="720" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-map-transform" value="&lt;b&gt;3 · Доменные data pipelines × N&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Flink — streaming map/filter/enrich/window; Airflow — только расписания и зависимости data jobs; Spark/dbt — batch/ELT. Семантический ФЛК/DQ, checkpoint/watermark и atomic publish.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0F766E;strokeWidth=2;fontColor=#115E59;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1670" width="720" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-map-reliability" value="&lt;b&gt;4 · Надёжность распределена по слоям&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Producer outbox; idempotency/correlation key; timeout/circuit breaker; durable topics + retry/quarantine/DLQ; consumer checkpoint/dedup; replay + reconciliation; OTel/SLO. Не заявляется end-to-end exactly-once.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;fontColor=#166534;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="2320" y="1670" width="720" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esb-map-legacy" value="&lt;b&gt;5 · Camel выводится по strangler&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Inventory/classification → owner/SLO. Read/data: dual-run + count/hash. Commands/workflows: shadow/dry-run без side effects либо one-active canary + idempotency + business-result reconcile. Rollback — traffic switch; existing routes до sign-off.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=2;fontColor=#9A3412;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="3080" y="1670" width="720" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-header" value="&lt;b&gt;Поддержка ключевых бизнес-сценариев&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1920" width="3700" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-s1" value="&lt;b&gt;S1 · Быстрые отчёты и self-service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Портал и каталог дают самостоятельный доступ; semantic layer + materialized views/cache ускоряют типовые отчёты, Trino и отдельные очереди обслуживают ad hoc.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#4C1D95;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1975" width="720" height="245" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-s2" value="&lt;b&gt;S2 · Независимые домены&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Домен владеет бизнес-правилами, workflows, outbox и adapters; data product, runtime и SLO изолированы. Общий gateway даёт только transport/contract controls, а Analytics остаётся downstream.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0F766E;strokeWidth=2;fontColor=#115E59;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1975" width="720" height="245" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-s3" value="&lt;b&gt;S3 · Подключение нового бизнеса&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;IaC-шаблон создаёт изолированный доменный контур; новый источник реализует API/event/batch-контракт. Центральный DWH и общие хранимые процедуры не меняются.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=2;fontColor=#9A3412;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1975" width="720" height="245" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-s4" value="&lt;b&gt;S4 · Безопасность и регуляторика&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Default deny, source allowlist + DLP reject-before-write, RBAC+ABAC/RLS/CLS, шифрование и неизменяемый аудит. Для запрещённого payload сохраняется только hash/metadata события.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#B91C1C;strokeWidth=2;fontColor=#991B1B;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="2320" y="1975" width="720" height="245" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scenario-s5" value="&lt;b&gt;S5 · Надёжность и масштабирование&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Outbox, idempotent consumer, bounded retry, DLQ/quarantine, replay/reconciliation и OTel/SLO дополняют Multi-AZ, versioning, backup и restore/DR. RPO/RTO задаются по критичности.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;fontColor=#166534;fontSize=16;align=left;verticalAlign=top;spacing=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="3080" y="1975" width="720" height="245" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="diagram-note" value="&lt;b&gt;C4-нотация:&lt;/b&gt; синий — контейнер целевой системы; серый — внешняя система; цилиндр — data store; пунктир legacy — временная связь; красный/оранжевый пунктирный контур — security/regulatory annotation, не C4 system boundary. Технологии — заменяемый референсный стек." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BCCCDC;strokeWidth=1;fontColor=#486581;fontSize=13;align=left;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2260" width="3760" height="95" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
