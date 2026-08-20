@@ -10,7 +10,7 @@
 | **P02** | Must | Q1 | Разделить operational и analytical workloads: защита клинических/финансовых сервисов. |
 | **P03** | Must | Q1 | Вынести приоритетные отчёты в semantic/OLAP-слой и запустить portal MVP: обязательная годовая цель. |
 | **P04** | Must | Q1 | Зафиксировать домены, Data Owners, contracts и SLO: основа независимых релизов. |
-| **P05** | Must | Q1/Q2 | Q1 — запрет новых маршрутов ESB и целевые контракты; Q2 — постепенная миграция существующих связей. |
+| **P05** | Must | Q1/Q2 | Q1 — freeze и inventory каждого Camel route: operational API/event, data delivery, adapter или business orchestration; назначить owner/SLO. Q2 — strangler: dual-run/count-hash только для read/data; для commands — shadow/dry-run или one-active canary, idempotency, business-result reconciliation и traffic rollback. |
 | **P06** | Must | Q1 | Физически разделить медицинский, банковский и аналитический контуры; клинические данные блокировать до ingestion. |
 | **P07** | Must | Q1 | До открытия self-service внедрить IdP, RBAC+ABAC, RLS/CLS, masking и audit. |
 | **P08** | Must/Should | Q2 | Must — owner, catalog, classification, DQ и минимальный реестр KPI; Should — полный MDM и автоматизация lineage. |
@@ -43,8 +43,7 @@
 
 ## Порядок выполнения
 
-1. **0–2 месяца:** доменные границы, классификация, security guardrails, legacy freeze, RPO/RTO и restore-тест.
+1. **0–2 месяца:** доменные границы, классификация Camel routes и их владельцев, security guardrails, legacy freeze, RPO/RTO и restore-тест.
 2. **2–6 месяцев:** cloud foundation, ingestion, lakehouse, catalog/policy и первые быстрые отчёты.
 3. **6–9 месяцев:** portal/semantic MVP, перенос приоритетных Power BI-моделей, workload isolation.
 4. **9–12 месяцев:** onboarding нового домена, DR-тесты и вывод legacy после reconciliation/cutover.
-
